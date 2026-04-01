@@ -40,6 +40,7 @@ import utility.Helper;
  * rate.
  * 
  * @author Sankalp @SankalpArya (stxsa33@nottingham.ac.uk), UoN, Nottingham
+ * @author Jakob Grosfeld - (jakob.grosfeld@deltares.nl)
  */
 public class PlasmidDynamics extends ProcessManager {
 	
@@ -114,6 +115,7 @@ public class PlasmidDynamics extends ProcessManager {
 	{
 		super.init(xmlElem, environment, agents, compartmentName);
 		_plasmidList = (LinkedList<Object>) this.getOr(PLASMID, null);
+		Log.out(Tier.NORMAL,"init method plasmid list" + _plasmidList.toString());
 		Iterator<Object> itr = _plasmidList.iterator();
 		while (itr.hasNext()) {
 			String plsmd = itr.next().toString();
@@ -132,7 +134,7 @@ public class PlasmidDynamics extends ProcessManager {
 				}
 			}
 		}
-		Log.out(Tier.DEBUG, "Plasmid operations initialised");
+		Log.out(Tier.NORMAL, "Plasmid operations initialised");
 	}
 	
 	/*************************************************************************
@@ -150,15 +152,16 @@ public class PlasmidDynamics extends ProcessManager {
 	 */
 	@SuppressWarnings("unchecked")
 	protected boolean conjugate(Agent a, AgentContainer agents, String plasmid, Double tPlasmid) {
+		Log.out(Tier.NORMAL, "conjugation started");
 		/*
 		 * Retrieve the plasmid hashmap from the donor agent. 
 		 */
 		HashMap<Object, Object> newPlasmid = (HashMap<Object, Object>) a.get(plasmid);
-		
+		Log.out(Tier.NORMAL, "conjugation: retrieve plasmid hashmap donor agent");
 		double maxPiliLength = (Double) newPlasmid.get(PILUS_LENGTH);
 		
 		Compartment comp = a.getCompartment();
-
+		Log.out(Tier.NORMAL, "conjugation: get compartment of agentt");
 		List<Agent> neighbours;
 		if (!comp.isDimensionless())
 			neighbours = agents.treeSearch(a, maxPiliLength);
@@ -358,6 +361,7 @@ public class PlasmidDynamics extends ProcessManager {
 	 * @return true or false indicating whether the transfer was successful or not
 	 */
 	private void sendPlasmid(Agent dnr, Agent nbr, String plasmid, Double localTime) {
+		Log.out(Tier.NORMAL, "Plasmid sent!");
 		Iterator<String> aspectToCopy = this._aspectsToCopy.iterator();
 		while (aspectToCopy.hasNext()) {
 			String aspectName = aspectToCopy.next().toString();
@@ -378,6 +382,7 @@ public class PlasmidDynamics extends ProcessManager {
 	 * 
 	 */
 	public static List<Object> getAllPlasmids() {
+		Log.out(Tier.NORMAL, "(plasmid list called by plasmid loss event) " + _plasmidList.toString());
 		return _plasmidList;
 	}
 
@@ -390,12 +395,15 @@ public class PlasmidDynamics extends ProcessManager {
 		 * which is determined by the time of simulation and speed of plasmid extension.
 		 */
 		
-		Log.out(Tier.DEBUG, "Plasmid Dynamics internal step starting");
+		Log.out(Tier.NORMAL, "Plasmid Dynamics internal step starting");
 		this._currentTime = this.getTimeForNextStep();
 		this._aspectsToCopy.clear();
+		updatePlasmidAgents();
 		HashMap<Agent, Map<String, Double>> currentPlasmidAgents = 
 				new HashMap<Agent, Map<String, Double>>(); 
 		this._plasmidAgents.forEach(currentPlasmidAgents::putIfAbsent);
+		Log.out(Tier.NORMAL,"Internal step, print _plasmidAgents: " + _plasmidAgents.toString());
+		Log.out(Tier.NORMAL,"Internal step, print currentPlasmidAgents:  " + currentPlasmidAgents.toString());
 		for (Map.Entry<Agent, Map<String, Double>> plasmidAgent : currentPlasmidAgents.entrySet()) {
 			Agent donor = plasmidAgent.getKey();
 			HashMap<String, Double> plasmidsInDonor = new HashMap<String, Double>(plasmidAgent.getValue());
@@ -415,13 +423,35 @@ public class PlasmidDynamics extends ProcessManager {
 				if (!neighbours.isEmpty())
 					conjugation = this.conjugate(donor, c.agents, plsmd, plasmidsInDonor.get(plsmd));
 				if (conjugation) {
-					Log.out(Tier.DEBUG, "Plasmid sent!");
+					Log.out(Tier.NORMAL, "Plasmid sent!");
 				}
 			}
 		}
 	}
 	
 	public static void addToPreviousConjugated(Agent a, double time) {
+		Log.out(Tier.NORMAL, "addToPreviousConjugated");
 		_previousConjugated.put(a, time);
+	}
+	
+	private void updatePlasmidAgents() {
+		Iterator<Object> itr = _plasmidList.iterator();
+		while (itr.hasNext()) {
+			String plsmd = itr.next().toString();
+			for (Agent agent: this._agents.getAllAgents())
+			{
+				if (agent.isAspect(plsmd))
+				{
+					if (this._plasmidAgents.containsKey(agent)) {
+						this._plasmidAgents.get(agent).putIfAbsent(plsmd, _currentTime);
+					}
+					else {
+						Map<String, Double> temp = new HashMap<String, Double>();
+						temp.put(plsmd, _currentTime);
+						this._plasmidAgents.put(agent, temp);
+					}
+				}
+			}
+		}
 	}
 }
