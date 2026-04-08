@@ -1,0 +1,247 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<document>
+	<simulation name="DRI ratio 1 25 50 midnutr" outputfolder="../results" log="NORMAL" randomSeed="12345"
+		configuration="config\alternative_colouring.cfg">
+		<timer stepSize="1 [h]" endOfSimulation="15 [d]" />
+		<speciesLib>		
+			<species name="coccoid">
+				<aspect name="density" 			type="PRIMARY" class="Double" value="1" />
+				<aspect name="#isLocated" 		type="PRIMARY" class="Boolean" value="true" />
+				<aspect name="surfaces"			type="CALCULATED"	class="AgentSurfaces"	/>
+				<aspect name="morphology" 		type="PRIMARY" class="String" 		value="coccoid" />
+				<aspect name="volume" 			type="CALCULATED" 	class="SimpleVolumeState" />
+				<aspect name="radius" 			type="CALCULATED" 	class="CoccoidRadius" />
+				<aspect name="divide" 			type="EVENT" 		class="CoccoidDivision"	/>
+				<aspect name="divisionMass"		class="Double"		value="0.5" 				/>
+				<aspect name="updateBody" 		type="EVENT" 		class="UpdateBody" />
+				<aspect name="evaluatePull"		type="EVENT"		class="ResolveInteractionDistance" 	 />
+				<aspect name="plasmidLoss"		type="EVENT" 		class="PlasmidLoss" />
+				<aspect name="searchDist"		type="PRIMARY" class="Double"		value="0.0"  />
+			</species>		
+			<species name="pseudomonas">
+				<speciesModule name="coccoid" />
+				<aspect name="reactions" type="PRIMARY" class="InstantiableList">
+					<list class="RegularReaction" nodeLabel="reaction"
+					entryClass="RegularReaction" keyClass="string" keyLabel="name">
+						<reaction name="growthReact" comment="Beyenal 2003">
+							<expression value="mass * mumax *
+							(carbon / (carbon + KS) )"> 
+								<constant name="KS" value="0.25 [mg/l]"/>
+								<constant name="mumax" 	value="0.7 [h-1]"/>	
+							</expression>	
+							<stoichiometric component="mass" coefficient="1" />
+							<stoichiometric component="carbon" coefficient="-1.59" />
+						</reaction>
+					</list>
+				</aspect>
+			</species>			
+			<species name="donor">
+				<speciesModule name="pseudomonas"/>
+				<aspect name="mass" type="PRIMARY" class="Double" value="0.2" />
+				<aspect name="pigment" type="PRIMARY" class="String" value="BLUE" />
+			</species>
+			<species name="recipient">
+				<speciesModule name="pseudomonas"/>
+				<aspect name="mass" type="PRIMARY" class="Double" value="0.2" />
+				<aspect name="pigment" type="PRIMARY" class="String" value="RED" />
+			</species>
+			<species name="incompatible">
+				<speciesModule name="pseudomonas"/>
+				<aspect name="mass" type="PRIMARY" class="Double" value="0.2" />
+				<aspect name="pigment" type="PRIMARY" class="String" value="GREEN" />
+			</species>	
+		</speciesLib>
+		
+		<compartment name ="spawnChemostat" priority ="1">
+			<shape class="Dimensionless" volume="1.0e3"/>
+			<agents>
+				<agent>
+					<aspect name="species" type="PRIMARY" class="String" value="donor" />
+					<aspect name="RP4" type="PRIMARY" class="HashMap">
+						<item type="PRIMARY" class="Double" value="1" key="transfer_probability" keyType="String" />
+						<item type="PRIMARY" class="Double" value="0.0" key="loss_probability" keyType="String" />
+						<item type="PRIMARY" class="Double" value="1.0" key="copy" keyType="String" />
+						<item type="PRIMARY" class="Double" value="1.0" key="pili_length" keyType="String" /> <!-- 1 um for RP4 pili -->
+						<item type="PRIMARY" class="Double" value="0.3" key="extension_speed" keyType="String" />
+						<item type="PRIMARY" class="Double" value="0.3" key="retraction_speed" keyType="String" />
+						<item type="PRIMARY" class="String" value="GREEN" key="pigment_on_loss" keyType="String" />
+						<item type="PRIMARY" class="Double" value="8.0" key="mic_on_loss" keyType="String" />
+						<item type="PRIMARY" class="Double" value="0.0" key="fitness_cost_on_loss" keyType="String" />
+						<item type="PRIMARY" class="Double" value="0.2" key="cool_down" keyType="String" />
+						<item type="PRIMARY" class="String[]" value="pigment" key="aspects_change" keyType="String" />
+					</aspect>
+						<spawn number="1" domain="32.0,32.0" />
+				</agent>
+				<agent>
+					<aspect name="species" type="PRIMARY" class="String" value="recipient" />
+					<spawn number="25" domain="32.0,32.0" />
+				</agent>
+				<agent>
+					<aspect name="species" type="PRIMARY" class="String" value="incompatible" />
+					<aspect name="RP4" type="PRIMARY" class="HashMap">
+						<item type="PRIMARY" class="Double" value="0.0" key="transfer_probability" keyType="String" />
+						<item type="PRIMARY" class="Double" value="0.0" key="loss_probability" keyType="String" />
+						<item type="PRIMARY" class="Double" value="1.0" key="copy" keyType="String" />
+						<item type="PRIMARY" class="Double" value="1.0" key="pili_length" keyType="String" /> 
+						<item type="PRIMARY" class="Double" value="3600" key="extension_speed" keyType="String" />
+						<item type="PRIMARY" class="Double" value="3600" key="retraction_speed" keyType="String" />
+						<item type="PRIMARY" class="String" value="GREEN" key="pigment_on_loss" keyType="String" />
+						<item type="PRIMARY" class="Double" value="8.0" key="mic_on_loss" keyType="String" />
+						<item type="PRIMARY" class="Double" value="0.0" key="fitness_cost_on_loss" keyType="String" />
+						<item type="PRIMARY" class="Double" value="0.2" key="cool_down" keyType="String" />
+						<item type="PRIMARY" class="String[]" value="pigment" key="aspects_change" keyType="String" />
+					</aspect>
+					<spawn number="50" domain="32.0,32.0" />
+				</agent>
+			</agents>
+			<processManagers>
+				<process name="departure" class="AgentsLeaveChemostat" priority = "0"
+					firstStep="0.0">
+					<aspect name="removalRate" type="PRIMARY" class="Double" value="0.001"/>
+					<aspect name="destinationNames" type="PRIMARY" class="InstantiableMap" >
+						<map entryClass="Double" keyType="String">
+							<item key="biofilmCompartment" value="1.0"/>
+						</map>
+					</aspect>
+				</process>
+				<process name="summary" class="Summary"  priority="2"
+					firstStep="0.0">
+					<aspect name="includeHeader" type="PRIMARY" class="Boolean" value="TRUE" />
+					<aspect name="tableSpecification" type="PRIMARY" class="String"
+					value="agents ? species == donor | agents ? species == recipient" />
+					<aspect name="fileName" type="PRIMARY" class="String" value="bin" />	
+				</process>
+			</processManagers>
+		</compartment>
+		<compartment name ="bulkChemostat" priority="1" >
+			<shape class="Dimensionless" volume="1.0e3">
+				<boundary class="constantConcentrationToChemostat" volumeFlowRate="1.0E6" >
+					<solute name="carbon"  concentration="2.0 [mg/l]" defaultDiffusivity="36000" /> 
+				</boundary>
+				<boundary class="chemostatOut" volumeFlowRate="1.0E6"
+					partnerCompartment="biofilmCompartment">
+				</boundary>
+			</shape>
+			<solutes>
+				<solute name="carbon" concentration="2.0 [mg/l]" defaultDiffusivity="36000" />
+			</solutes>
+			<reactions>
+			</reactions>
+			<processManagers>
+				<process name="solveChemostat" class="ChemostatSolver" priority="0"
+					firstStep="0.0">
+					<aspect name="soluteNames" type="PRIMARY" class="String[]" value="carbon" />
+					<aspect name="hMax" type="PRIMARY" class="Double" value="5.0" />
+					<aspect name="solver" type="PRIMARY" class="String" value="heun" />
+					<aspect name="tolerance" class="Double" value="1.0E-6" />
+				</process>
+				<process name="departure" class="AgentsLeaveChemostat" priority = "0"
+					firstStep="0.0">
+					<aspect name="removalRate" type="PRIMARY" class="Double" value="0.0005"/>
+					<aspect name="destinationNames" type="PRIMARY" class="InstantiableMap" >
+						<map entryClass="Double" keyType="String">
+							<item key="biofilmCompartment" value="1.0"/>
+						</map>
+					</aspect>
+				</process>
+				<process name="summary" class="Summary"  priority="2"
+					firstStep="0.0">
+					<aspect name="includeHeader" type="PRIMARY" class="Boolean" value="TRUE" />
+					<aspect name="tableSpecification" type="PRIMARY" class="String"
+					value="agents ? species == donor | agents ? species == recipient | %carbon" />
+					<aspect name="fileName" type="PRIMARY" class="String" value="chemostat" />
+				</process>
+			</processManagers>
+		</compartment>
+		
+		<compartment name="biofilmCompartment" priority="0" tree="SPLITTREE"> 
+			<shape class="Rectangle" resolutionCalculator="MgFASResolution">
+				<dimension name="X" isCyclic="true" targetResolution="4.0" max="256.0 [um]"/>
+				<dimension name="Y" isCyclic="false" targetResolution="4.0" max="128.0 [um]">
+					<boundary extreme="0" class="SolidBoundary" />
+					<boundary extreme="1" class="BiofilmBoundaryLayer" partnerCompartment="bulkChemostat" layerThickness="16.0" />
+				</dimension>
+			</shape>
+			<solutes>
+				<solute name="carbon" concentration="0.0 [mg/l]" defaultDiffusivity="36000" />
+			</solutes>
+			<reactions>
+			</reactions>
+			<!-- Processes -->
+			<processManagers>
+				<process name="plasmidDynamics" class="PlasmidDynamics"  priority="-3" firstStep="0.0" timerStepSize="1.0 [h]">
+					<aspect name="plasmids" type="PRIMARY" class="LinkedList">
+						<item type="PRIMARY" class="String" value="RP4" />
+					</aspect>
+				</process>
+				<process name="svgWriter" class="GraphicalOutput"  priority="-3"
+					firstStep="0.0"  timerStepSize="1 [h]">
+					<aspect name="solute" type="PRIMARY" class="String" value="carbon" />
+					<aspect name="maxConcentration" type="PRIMARY" class="Double" value="1.0 [mg/l]" />
+					<aspect name="outputWriter" type="PRIMARY" class="String" value="SvgExport" />
+				</process>
+				<process name="summary" class="Summary"  priority="2"
+					firstStep="0.0">
+					<aspect name="includeHeader" type="PRIMARY" class="Boolean" value="TRUE" />
+					<aspect name="tableSpecification" type="PRIMARY" class="String"
+					value="agents ? species == donor | agents ? species == recipient | %carbon" />
+					<aspect name="fileName" type="PRIMARY" class="String" value="biofilm" />				
+				</process>
+				<process name="PDEWrapper" class="PDEWrapper" priority="1"
+					firstStep="0.0" >
+					<aspect name="solverResidualRatioThreshold" class="Double" value="1E-5" />
+					<aspect name="autoVcycleAdjust" class="Boolean" value="true" />
+				</process>
+				<process name="agentRelax"	class="AgentRelaxation" priority="0"
+						 firstStep="0.0">
+					<aspect name="maxAgentOverlap" class="Double" value="0.25 [um]" />
+					<aspect name="moveGranularity" class="Double" value="0.99" />
+					<aspect name="maxMovement" class="Double" value="2.0" />
+				</process>
+				<!--Agent arrival and departure-->
+				<process name="arrival" class="AgentAttachmentRandomWalk" priority = "0" >
+					<aspect name="dimensionName" type="PRIMARY" class="String" value="Y" />
+					<aspect name="extreme" type="PRIMARY" class="Integer" value="1" />
+					<aspect name="stepSize" type="PRIMARY" class="Double" value="2.0" />
+					<aspect name="#curPullDist" type="PRIMARY" class="Double" value="1.0" />
+					<aspect name="originNames" type="PRIMARY" class="InstantiableList">
+					<list class="InstantiableList" nodeLabel="origin" entryClass="String" keyClass="String" keyLabel="name">
+						<origin name="origin" value="spawnChemostat"/>
+					</list>
+					</aspect>
+				</process>
+				<!--<process name="floatingDeparture" class="FloatingAgentDeparture" priority="3">
+					<aspect name="searchDist" type="PRIMARY" class="Double" value="1.0" />
+					<aspect name="fewNeighboursRemoval" type="PRIMARY" class="Integer" value="1" />
+					<aspect name="fewNeighboursRemovalProbability" type="PRIMARY" class="Double" value="0.001" />
+					<aspect name="destinationNames" type="PRIMARY" class="InstantiableMap" >
+						<map entryClass="Double" keyType="String">
+							<item key="bin" value="1.0"/>
+						</map>
+					</aspect>
+				</process>-->
+			</processManagers>
+		</compartment>
+		
+		<!--<compartment name="bin">
+			<shape class="Dimensionless" volume="8.5e6"/>
+			<processManagers>
+				<process name="arrival" class="AgentsArriveInChemostat" priority="-1"
+				firstStep="0.0">
+				<aspect name="originNames" type="PRIMARY" class="InstantiableList">
+					<list class="String" nodeLabel="origin" entryClass="String" keyClass="String" keyLabel="name">
+						<origin value="biofilmCompartment"/>
+					</list>
+				</aspect>
+				</process>
+				<process name="summary" class="Summary"  priority="2"
+					firstStep="0.0">
+					<aspect name="includeHeader" type="PRIMARY" class="Boolean" value="TRUE" />
+					<aspect name="tableSpecification" type="PRIMARY" class="String"
+					value="agents ? species == fl_pseudomonas | agents ? species == bf_pseudomonas" />
+					<aspect name="fileName" type="PRIMARY" class="String" value="bin" />	
+				</process>
+			</processManagers>
+		</compartment>-->
+	</simulation>
+</document>

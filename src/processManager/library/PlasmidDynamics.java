@@ -51,6 +51,7 @@ public class PlasmidDynamics extends ProcessManager {
 	public String FITNESS_COST = AspectRef.agentFitnessCost;
 	public String BODY = AspectRef.agentBody;
 	public String PLASMID_LOSS = AspectRef.agentPlasmidLoss;
+	public String COMP_PLASMIDS = AspectRef.CompPlasmids;
 	
 	/**
 	 * Plasmid hashmap items.
@@ -273,6 +274,13 @@ public class PlasmidDynamics extends ProcessManager {
 				for (Agent nbr: neighbours) {
 					Body nbrBody = (Body) nbr.getValue(this.BODY);
 					List<Surface> bBodSurfaces = nbrBody.getSurfaces();
+					LinkedList<String> nbrCompPlasmids = (LinkedList<String>) nbr.get(COMP_PLASMIDS);
+					Log.out(Tier.NORMAL, "Neighbouring cell can receive the following plasmids:" + nbrCompPlasmids);
+					
+					if (!nbrCompPlasmids.contains(plasmid)) { 
+						Log.out(Tier.NORMAL, "Plasmid incompatible, cannot transfer"); 
+						continue;
+					}
 					if (this._plasmidAgents.containsKey(nbr) && 
 							(this._plasmidAgents.get(nbr).containsKey(plasmid)))
 						continue;

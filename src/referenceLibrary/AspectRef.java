@@ -510,6 +510,11 @@ public class AspectRef
 	public final static String retractionSpeed = "retraction_speed";
 
 	/**
+	 * List of plasmids that an agent can receive.
+	 */
+	public final static String CompPlasmids = "compatible_plasmids";
+	
+	/**
 	 * Process manager output filename
 	 */
 	public static final String fileName = "fileName";

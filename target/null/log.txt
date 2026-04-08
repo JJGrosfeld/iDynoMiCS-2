@@ -1,0 +1,652 @@
+[2026.04.01 17:28:52] iDynoMiCS 2.0.250710 (July 2025)
+Output level is NORMAL, starting at [2026.04.01 17:28:52] 
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+[2026.04.01 17:28:49] Reporting at default log level NORMAL as simulation level was not yet identified.
+[2026.04.01 17:28:49] Initiating from: C:\git\iDynoMics_2\iDynoMiCS-2\protocol\jjgrosfeld\20260210_DRI Ratio Test\20260226_DRI Ratio 1 50 100 midnutr.xml
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+[2026.04.01 17:28:52] Time: 0.0 Simulation finished in 0.005 seconds
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+[2026.04.01 17:28:52] [XML OUTPUT] took 0.0 seconds (NaN%)
+[2026.04.01 17:29:06] simulation stopping by user request...
+[2026.04.01 17:29:20] simulation stopping by user request...
+[2026.04.01 17:29:20] simulation stopping by user request...
+[2026.04.01 17:29:37] Initiating from: C:\git\iDynoMics_2\iDynoMiCS-2\protocol\chemostat.xml
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+[2026.04.01 17:29:37] Log output level was set to DEBUG
+[2026.04.01 17:29:37] Storing results in ../results//2026.04.01_17.29.37_377_mySim/
+[2026.04.01 17:29:37] Random seed: 417877236995
+[2026.04.01 17:29:37] Compartment "chemostat" taking shape "Dimensionless"
+[2026.04.01 17:29:37] Compartment chemostat initialised with 0 agents.
+[2026.04.01 17:29:37] Warning: could not identify agents node, continueing with 'null' node.
+[2026.04.01 17:29:37] Compartment chemostat initialised with 0 agents
+[2026.04.01 17:29:37] Compartment reading in solutes
+[2026.04.01 17:29:37] Added "solute1" to environment
+[2026.04.01 17:29:37] Added "solute2" to environment
+[2026.04.01 17:29:37] Warning: could not identify grids node, continueing with 'null' node.
+[2026.04.01 17:29:37] Compartment reading in (environmental) reactions
+[2026.04.01 17:29:37] Compartment chemostat loading 1 processManagers
+[2026.04.01 17:29:37] solveChemostat loaded
+[2026.04.01 17:29:37] Warning: could not identify orientation node, continueing with 'null' node.
+[2026.04.01 17:29:37] chemostat validating boundaries.
+[2026.04.01 17:29:45] Log output level was set to DEBUG
+[2026.04.01 17:29:45] Launching simulation!
+[2026.04.01 17:28:49] Reporting at default log level NORMAL as simulation level was not yet identified.
+[2026.04.01 17:28:49] Initiating from: C:\git\iDynoMics_2\iDynoMiCS-2\protocol\jjgrosfeld\20260210_DRI Ratio Test\20260226_DRI Ratio 1 50 100 midnutr.xml
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+[2026.04.01 17:29:45] Updating solute boundaries...
+[2026.04.01 17:29:45]  All solute boundaries now updated
+[2026.04.01 17:29:45] Timer.isRunning()? now = 0.0, end = 50.0, so true
+[2026.04.01 17:29:45] #1 time: 0.0 step: 1.0 end: 50.0
+[2026.04.01 17:29:45] Compartment chemostat at local time 0.0
+[2026.04.01 17:29:45] Compartment chemostat running process solveChemostat at local time 0.0
+[2026.04.01 17:29:45] new volume: 1.0
+[2026.04.01 17:29:45] Updating solute boundaries...
+[2026.04.01 17:29:45]  All solute boundaries now updated
+[2026.04.01 17:29:46] solveChemostat: 0.0 -> 1.0 (0.011s)
+[2026.04.01 17:29:46] Memory: 43 MB
+[2026.04.01 17:29:46] New file: ../results//2026.04.01_17.29.37_377_mySim/mySim/mySim_00001.xml
+[2026.04.01 17:29:46] chemostat contains 0 agents
+[2026.04.01 17:29:46] Timer.isRunning()? now = 1.0, end = 50.0, so true
+[2026.04.01 17:29:46] #2 time: 1.0 step: 1.0 end: 50.0
+[2026.04.01 17:29:46] Compartment chemostat at local time 1.0
+[2026.04.01 17:29:46] Compartment chemostat running process solveChemostat at local time 1.0
+[2026.04.01 17:29:46] new volume: 1.0
+[2026.04.01 17:29:46] Updating solute boundaries...
+[2026.04.01 17:29:46]  All solute boundaries now updated
+[2026.04.01 17:29:46] solveChemostat: 1.0 -> 2.0 (0.004s)
+[2026.04.01 17:29:46] Memory: 48 MB
+[2026.04.01 17:29:46] New file: ../results//2026.04.01_17.29.37_377_mySim/mySim/mySim_00002.xml
+[2026.04.01 17:29:46] chemostat contains 0 agents
+[2026.04.01 17:29:46] Timer.isRunning()? now = 2.0, end = 50.0, so true
+[2026.04.01 17:29:46] #3 time: 2.0 step: 1.0 end: 50.0
+[2026.04.01 17:29:46] Compartment chemostat at local time 2.0
+[2026.04.01 17:29:46] Compartment chemostat running process solveChemostat at local time 2.0
+[2026.04.01 17:29:46] new volume: 1.0
+[2026.04.01 17:29:46] Updating solute boundaries...
+[2026.04.01 17:29:46]  All solute boundaries now updated
+[2026.04.01 17:29:46] solveChemostat: 2.0 -> 3.0 (0.004s)
+[2026.04.01 17:29:46] Memory: 51 MB
+[2026.04.01 17:29:46] New file: ../results//2026.04.01_17.29.37_377_mySim/mySim/mySim_00003.xml
+[2026.04.01 17:29:46] chemostat contains 0 agents
+[2026.04.01 17:29:46] Timer.isRunning()? now = 3.0, end = 50.0, so true
+[2026.04.01 17:29:46] #4 time: 3.0 step: 1.0 end: 50.0
+[2026.04.01 17:29:46] Compartment chemostat at local time 3.0
+[2026.04.01 17:29:46] Compartment chemostat running process solveChemostat at local time 3.0
+[2026.04.01 17:29:46] new volume: 1.0
+[2026.04.01 17:29:46] Updating solute boundaries...
+[2026.04.01 17:29:46]  All solute boundaries now updated
+[2026.04.01 17:29:46] solveChemostat: 3.0 -> 4.0 (0.014s)
+[2026.04.01 17:29:46] Memory: 24 MB
+[2026.04.01 17:29:46] New file: ../results//2026.04.01_17.29.37_377_mySim/mySim/mySim_00004.xml
+[2026.04.01 17:29:46] chemostat contains 0 agents
+[2026.04.01 17:29:46] Timer.isRunning()? now = 4.0, end = 50.0, so true
+[2026.04.01 17:29:46] #5 time: 4.0 step: 1.0 end: 50.0
+[2026.04.01 17:29:46] Compartment chemostat at local time 4.0
+[2026.04.01 17:29:46] Compartment chemostat running process solveChemostat at local time 4.0
+[2026.04.01 17:29:46] new volume: 1.0
+[2026.04.01 17:29:46] Updating solute boundaries...
+[2026.04.01 17:29:46]  All solute boundaries now updated
+[2026.04.01 17:29:46] solveChemostat: 4.0 -> 5.0 (0.003s)
+[2026.04.01 17:29:46] Memory: 26 MB
+[2026.04.01 17:29:46] New file: ../results//2026.04.01_17.29.37_377_mySim/mySim/mySim_00005.xml
+[2026.04.01 17:29:46] chemostat contains 0 agents
+[2026.04.01 17:29:46] Timer.isRunning()? now = 5.0, end = 50.0, so true
+[2026.04.01 17:29:46] #6 time: 5.0 step: 1.0 end: 50.0
+[2026.04.01 17:29:46] Compartment chemostat at local time 5.0
+[2026.04.01 17:29:46] Compartment chemostat running process solveChemostat at local time 5.0
+[2026.04.01 17:29:46] new volume: 1.0
+[2026.04.01 17:29:46] Updating solute boundaries...
+[2026.04.01 17:29:46]  All solute boundaries now updated
+[2026.04.01 17:29:46] solveChemostat: 5.0 -> 6.0 (0.003s)
+[2026.04.01 17:29:46] Memory: 29 MB
+[2026.04.01 17:29:46] New file: ../results//2026.04.01_17.29.37_377_mySim/mySim/mySim_00006.xml
+[2026.04.01 17:29:46] chemostat contains 0 agents
+[2026.04.01 17:29:46] Timer.isRunning()? now = 6.0, end = 50.0, so true
+[2026.04.01 17:29:46] #7 time: 6.0 step: 1.0 end: 50.0
+[2026.04.01 17:29:46] Compartment chemostat at local time 6.0
+[2026.04.01 17:29:46] Compartment chemostat running process solveChemostat at local time 6.0
+[2026.04.01 17:29:46] new volume: 1.0
+[2026.04.01 17:29:46] Updating solute boundaries...
+[2026.04.01 17:29:46]  All solute boundaries now updated
+[2026.04.01 17:29:46] solveChemostat: 6.0 -> 7.0 (0.002s)
+[2026.04.01 17:29:46] Memory: 32 MB
+[2026.04.01 17:29:46] New file: ../results//2026.04.01_17.29.37_377_mySim/mySim/mySim_00007.xml
+[2026.04.01 17:29:46] chemostat contains 0 agents
+[2026.04.01 17:29:46] Timer.isRunning()? now = 7.0, end = 50.0, so true
+[2026.04.01 17:29:46] #8 time: 7.0 step: 1.0 end: 50.0
+[2026.04.01 17:29:46] Compartment chemostat at local time 7.0
+[2026.04.01 17:29:46] Compartment chemostat running process solveChemostat at local time 7.0
+[2026.04.01 17:29:46] new volume: 1.0
+[2026.04.01 17:29:46] Updating solute boundaries...
+[2026.04.01 17:29:46]  All solute boundaries now updated
+[2026.04.01 17:29:46] solveChemostat: 7.0 -> 8.0 (0.002s)
+[2026.04.01 17:29:46] Memory: 34 MB
+[2026.04.01 17:29:46] New file: ../results//2026.04.01_17.29.37_377_mySim/mySim/mySim_00008.xml
+[2026.04.01 17:29:46] chemostat contains 0 agents
+[2026.04.01 17:29:46] Timer.isRunning()? now = 8.0, end = 50.0, so true
+[2026.04.01 17:29:46] #9 time: 8.0 step: 1.0 end: 50.0
+[2026.04.01 17:29:46] Compartment chemostat at local time 8.0
+[2026.04.01 17:29:46] Compartment chemostat running process solveChemostat at local time 8.0
+[2026.04.01 17:29:46] new volume: 1.0
+[2026.04.01 17:29:46] Updating solute boundaries...
+[2026.04.01 17:29:46]  All solute boundaries now updated
+[2026.04.01 17:29:46] solveChemostat: 8.0 -> 9.0 (0.002s)
+[2026.04.01 17:29:46] Memory: 37 MB
+[2026.04.01 17:29:46] New file: ../results//2026.04.01_17.29.37_377_mySim/mySim/mySim_00009.xml
+[2026.04.01 17:29:46] chemostat contains 0 agents
+[2026.04.01 17:29:46] Timer.isRunning()? now = 9.0, end = 50.0, so true
+[2026.04.01 17:29:46] #10 time: 9.0 step: 1.0 end: 50.0
+[2026.04.01 17:29:46] Compartment chemostat at local time 9.0
+[2026.04.01 17:29:46] Compartment chemostat running process solveChemostat at local time 9.0
+[2026.04.01 17:29:46] new volume: 1.0
+[2026.04.01 17:29:46] Updating solute boundaries...
+[2026.04.01 17:29:46]  All solute boundaries now updated
+[2026.04.01 17:29:46] solveChemostat: 9.0 -> 10.0 (0.002s)
+[2026.04.01 17:29:46] Memory: 39 MB
+[2026.04.01 17:29:46] New file: ../results//2026.04.01_17.29.37_377_mySim/mySim/mySim_00010.xml
+[2026.04.01 17:29:46] chemostat contains 0 agents
+[2026.04.01 17:29:46] Timer.isRunning()? now = 10.0, end = 50.0, so true
+[2026.04.01 17:29:46] #11 time: 10.0 step: 1.0 end: 50.0
+[2026.04.01 17:29:46] Compartment chemostat at local time 10.0
+[2026.04.01 17:29:46] Compartment chemostat running process solveChemostat at local time 10.0
+[2026.04.01 17:29:46] new volume: 1.0
+[2026.04.01 17:29:46] Updating solute boundaries...
+[2026.04.01 17:29:46]  All solute boundaries now updated
+[2026.04.01 17:29:46] solveChemostat: 10.0 -> 11.0 (0.002s)
+[2026.04.01 17:29:46] Memory: 42 MB
+[2026.04.01 17:29:46] New file: ../results//2026.04.01_17.29.37_377_mySim/mySim/mySim_00011.xml
+[2026.04.01 17:29:46] chemostat contains 0 agents
+[2026.04.01 17:29:46] Timer.isRunning()? now = 11.0, end = 50.0, so true
+[2026.04.01 17:29:46] #12 time: 11.0 step: 1.0 end: 50.0
+[2026.04.01 17:29:46] Compartment chemostat at local time 11.0
+[2026.04.01 17:29:46] Compartment chemostat running process solveChemostat at local time 11.0
+[2026.04.01 17:29:46] new volume: 1.0
+[2026.04.01 17:29:46] Updating solute boundaries...
+[2026.04.01 17:29:46]  All solute boundaries now updated
+[2026.04.01 17:29:46] solveChemostat: 11.0 -> 12.0 (0.014s)
+[2026.04.01 17:29:46] Memory: 47 MB
+[2026.04.01 17:29:46] New file: ../results//2026.04.01_17.29.37_377_mySim/mySim/mySim_00012.xml
+[2026.04.01 17:29:46] chemostat contains 0 agents
+[2026.04.01 17:29:46] Timer.isRunning()? now = 12.0, end = 50.0, so true
+[2026.04.01 17:29:46] #13 time: 12.0 step: 1.0 end: 50.0
+[2026.04.01 17:29:46] Compartment chemostat at local time 12.0
+[2026.04.01 17:29:46] Compartment chemostat running process solveChemostat at local time 12.0
+[2026.04.01 17:29:46] new volume: 1.0
+[2026.04.01 17:29:46] Updating solute boundaries...
+[2026.04.01 17:29:46]  All solute boundaries now updated
+[2026.04.01 17:29:46] solveChemostat: 12.0 -> 13.0 (0.003s)
+[2026.04.01 17:29:46] Memory: 49 MB
+[2026.04.01 17:29:46] New file: ../results//2026.04.01_17.29.37_377_mySim/mySim/mySim_00013.xml
+[2026.04.01 17:29:46] chemostat contains 0 agents
+[2026.04.01 17:29:46] Timer.isRunning()? now = 13.0, end = 50.0, so true
+[2026.04.01 17:29:46] #14 time: 13.0 step: 1.0 end: 50.0
+[2026.04.01 17:29:46] Compartment chemostat at local time 13.0
+[2026.04.01 17:29:46] Compartment chemostat running process solveChemostat at local time 13.0
+[2026.04.01 17:29:46] new volume: 1.0
+[2026.04.01 17:29:46] Updating solute boundaries...
+[2026.04.01 17:29:46]  All solute boundaries now updated
+[2026.04.01 17:29:46] solveChemostat: 13.0 -> 14.0 (0.005s)
+[2026.04.01 17:29:46] Memory: 53 MB
+[2026.04.01 17:29:46] New file: ../results//2026.04.01_17.29.37_377_mySim/mySim/mySim_00014.xml
+[2026.04.01 17:29:46] chemostat contains 0 agents
+[2026.04.01 17:29:46] Timer.isRunning()? now = 14.0, end = 50.0, so true
+[2026.04.01 17:29:46] #15 time: 14.0 step: 1.0 end: 50.0
+[2026.04.01 17:29:46] Compartment chemostat at local time 14.0
+[2026.04.01 17:29:46] Compartment chemostat running process solveChemostat at local time 14.0
+[2026.04.01 17:29:46] new volume: 1.0
+[2026.04.01 17:29:46] Updating solute boundaries...
+[2026.04.01 17:29:46]  All solute boundaries now updated
+[2026.04.01 17:29:46] solveChemostat: 14.0 -> 15.0 (0.003s)
+[2026.04.01 17:29:46] Memory: 55 MB
+[2026.04.01 17:29:46] New file: ../results//2026.04.01_17.29.37_377_mySim/mySim/mySim_00015.xml
+[2026.04.01 17:29:46] chemostat contains 0 agents
+[2026.04.01 17:29:46] Timer.isRunning()? now = 15.0, end = 50.0, so true
+[2026.04.01 17:29:46] #16 time: 15.0 step: 1.0 end: 50.0
+[2026.04.01 17:29:46] Compartment chemostat at local time 15.0
+[2026.04.01 17:29:46] Compartment chemostat running process solveChemostat at local time 15.0
+[2026.04.01 17:29:46] new volume: 1.0
+[2026.04.01 17:29:46] Updating solute boundaries...
+[2026.04.01 17:29:46]  All solute boundaries now updated
+[2026.04.01 17:29:46] solveChemostat: 15.0 -> 16.0 (0.002s)
+[2026.04.01 17:29:46] Memory: 58 MB
+[2026.04.01 17:29:46] New file: ../results//2026.04.01_17.29.37_377_mySim/mySim/mySim_00016.xml
+[2026.04.01 17:29:46] chemostat contains 0 agents
+[2026.04.01 17:29:46] Timer.isRunning()? now = 16.0, end = 50.0, so true
+[2026.04.01 17:29:46] #17 time: 16.0 step: 1.0 end: 50.0
+[2026.04.01 17:29:46] Compartment chemostat at local time 16.0
+[2026.04.01 17:29:46] Compartment chemostat running process solveChemostat at local time 16.0
+[2026.04.01 17:29:46] new volume: 1.0
+[2026.04.01 17:29:46] Updating solute boundaries...
+[2026.04.01 17:29:46]  All solute boundaries now updated
+[2026.04.01 17:29:46] solveChemostat: 16.0 -> 17.0 (0.002s)
+[2026.04.01 17:29:46] Memory: 60 MB
+[2026.04.01 17:29:46] New file: ../results//2026.04.01_17.29.37_377_mySim/mySim/mySim_00017.xml
+[2026.04.01 17:29:46] chemostat contains 0 agents
+[2026.04.01 17:29:46] Timer.isRunning()? now = 17.0, end = 50.0, so true
+[2026.04.01 17:29:46] #18 time: 17.0 step: 1.0 end: 50.0
+[2026.04.01 17:29:46] Compartment chemostat at local time 17.0
+[2026.04.01 17:29:46] Compartment chemostat running process solveChemostat at local time 17.0
+[2026.04.01 17:29:46] new volume: 1.0
+[2026.04.01 17:29:46] Updating solute boundaries...
+[2026.04.01 17:29:46]  All solute boundaries now updated
+[2026.04.01 17:29:46] solveChemostat: 17.0 -> 18.0 (0.002s)
+[2026.04.01 17:29:46] Memory: 63 MB
+[2026.04.01 17:29:46] New file: ../results//2026.04.01_17.29.37_377_mySim/mySim/mySim_00018.xml
+[2026.04.01 17:29:46] chemostat contains 0 agents
+[2026.04.01 17:29:46] Timer.isRunning()? now = 18.0, end = 50.0, so true
+[2026.04.01 17:29:46] #19 time: 18.0 step: 1.0 end: 50.0
+[2026.04.01 17:29:46] Compartment chemostat at local time 18.0
+[2026.04.01 17:29:46] Compartment chemostat running process solveChemostat at local time 18.0
+[2026.04.01 17:29:46] new volume: 1.0
+[2026.04.01 17:29:46] Updating solute boundaries...
+[2026.04.01 17:29:46]  All solute boundaries now updated
+[2026.04.01 17:29:46] solveChemostat: 18.0 -> 19.0 (0.003s)
+[2026.04.01 17:29:46] Memory: 65 MB
+[2026.04.01 17:29:46] New file: ../results//2026.04.01_17.29.37_377_mySim/mySim/mySim_00019.xml
+[2026.04.01 17:29:46] chemostat contains 0 agents
+[2026.04.01 17:29:46] Timer.isRunning()? now = 19.0, end = 50.0, so true
+[2026.04.01 17:29:46] #20 time: 19.0 step: 1.0 end: 50.0
+[2026.04.01 17:29:46] Compartment chemostat at local time 19.0
+[2026.04.01 17:29:46] Compartment chemostat running process solveChemostat at local time 19.0
+[2026.04.01 17:29:46] new volume: 1.0
+[2026.04.01 17:29:46] Updating solute boundaries...
+[2026.04.01 17:29:46]  All solute boundaries now updated
+[2026.04.01 17:29:46] solveChemostat: 19.0 -> 20.0 (0.002s)
+[2026.04.01 17:29:46] Memory: 68 MB
+[2026.04.01 17:29:46] New file: ../results//2026.04.01_17.29.37_377_mySim/mySim/mySim_00020.xml
+[2026.04.01 17:29:46] chemostat contains 0 agents
+[2026.04.01 17:29:46] Timer.isRunning()? now = 20.0, end = 50.0, so true
+[2026.04.01 17:29:46] #21 time: 20.0 step: 1.0 end: 50.0
+[2026.04.01 17:29:46] Compartment chemostat at local time 20.0
+[2026.04.01 17:29:46] Compartment chemostat running process solveChemostat at local time 20.0
+[2026.04.01 17:29:46] new volume: 1.0
+[2026.04.01 17:29:46] Updating solute boundaries...
+[2026.04.01 17:29:46]  All solute boundaries now updated
+[2026.04.01 17:29:46] solveChemostat: 20.0 -> 21.0 (0.004s)
+[2026.04.01 17:29:46] Memory: 70 MB
+[2026.04.01 17:29:46] New file: ../results//2026.04.01_17.29.37_377_mySim/mySim/mySim_00021.xml
+[2026.04.01 17:29:46] chemostat contains 0 agents
+[2026.04.01 17:29:46] Timer.isRunning()? now = 21.0, end = 50.0, so true
+[2026.04.01 17:29:46] #22 time: 21.0 step: 1.0 end: 50.0
+[2026.04.01 17:29:46] Compartment chemostat at local time 21.0
+[2026.04.01 17:29:46] Compartment chemostat running process solveChemostat at local time 21.0
+[2026.04.01 17:29:46] new volume: 1.0
+[2026.04.01 17:29:46] Updating solute boundaries...
+[2026.04.01 17:29:46]  All solute boundaries now updated
+[2026.04.01 17:29:46] solveChemostat: 21.0 -> 22.0 (0.002s)
+[2026.04.01 17:29:46] Memory: 75 MB
+[2026.04.01 17:29:46] New file: ../results//2026.04.01_17.29.37_377_mySim/mySim/mySim_00022.xml
+[2026.04.01 17:29:46] chemostat contains 0 agents
+[2026.04.01 17:29:46] Timer.isRunning()? now = 22.0, end = 50.0, so true
+[2026.04.01 17:29:46] #23 time: 22.0 step: 1.0 end: 50.0
+[2026.04.01 17:29:46] Compartment chemostat at local time 22.0
+[2026.04.01 17:29:46] Compartment chemostat running process solveChemostat at local time 22.0
+[2026.04.01 17:29:46] new volume: 1.0
+[2026.04.01 17:29:46] Updating solute boundaries...
+[2026.04.01 17:29:46]  All solute boundaries now updated
+[2026.04.01 17:29:46] solveChemostat: 22.0 -> 23.0 (0.003s)
+[2026.04.01 17:29:46] Memory: 78 MB
+[2026.04.01 17:29:46] New file: ../results//2026.04.01_17.29.37_377_mySim/mySim/mySim_00023.xml
+[2026.04.01 17:29:46] chemostat contains 0 agents
+[2026.04.01 17:29:46] Timer.isRunning()? now = 23.0, end = 50.0, so true
+[2026.04.01 17:29:46] #24 time: 23.0 step: 1.0 end: 50.0
+[2026.04.01 17:29:46] Compartment chemostat at local time 23.0
+[2026.04.01 17:29:46] Compartment chemostat running process solveChemostat at local time 23.0
+[2026.04.01 17:29:46] new volume: 1.0
+[2026.04.01 17:29:46] Updating solute boundaries...
+[2026.04.01 17:29:46]  All solute boundaries now updated
+[2026.04.01 17:29:46] solveChemostat: 23.0 -> 24.0 (0.002s)
+[2026.04.01 17:29:46] Memory: 80 MB
+[2026.04.01 17:29:46] New file: ../results//2026.04.01_17.29.37_377_mySim/mySim/mySim_00024.xml
+[2026.04.01 17:29:46] chemostat contains 0 agents
+[2026.04.01 17:29:46] Timer.isRunning()? now = 24.0, end = 50.0, so true
+[2026.04.01 17:29:46] #25 time: 24.0 step: 1.0 end: 50.0
+[2026.04.01 17:29:46] Compartment chemostat at local time 24.0
+[2026.04.01 17:29:46] Compartment chemostat running process solveChemostat at local time 24.0
+[2026.04.01 17:29:46] new volume: 1.0
+[2026.04.01 17:29:46] Updating solute boundaries...
+[2026.04.01 17:29:46]  All solute boundaries now updated
+[2026.04.01 17:29:46] solveChemostat: 24.0 -> 25.0 (0.002s)
+[2026.04.01 17:29:46] Memory: 82 MB
+[2026.04.01 17:29:46] New file: ../results//2026.04.01_17.29.37_377_mySim/mySim/mySim_00025.xml
+[2026.04.01 17:29:46] chemostat contains 0 agents
+[2026.04.01 17:29:46] Timer.isRunning()? now = 25.0, end = 50.0, so true
+[2026.04.01 17:29:46] #26 time: 25.0 step: 1.0 end: 50.0
+[2026.04.01 17:29:46] Compartment chemostat at local time 25.0
+[2026.04.01 17:29:46] Compartment chemostat running process solveChemostat at local time 25.0
+[2026.04.01 17:29:46] new volume: 1.0
+[2026.04.01 17:29:46] Updating solute boundaries...
+[2026.04.01 17:29:46]  All solute boundaries now updated
+[2026.04.01 17:29:46] solveChemostat: 25.0 -> 26.0 (0.002s)
+[2026.04.01 17:29:46] Memory: 84 MB
+[2026.04.01 17:29:46] New file: ../results//2026.04.01_17.29.37_377_mySim/mySim/mySim_00026.xml
+[2026.04.01 17:29:46] chemostat contains 0 agents
+[2026.04.01 17:29:46] Timer.isRunning()? now = 26.0, end = 50.0, so true
+[2026.04.01 17:29:46] #27 time: 26.0 step: 1.0 end: 50.0
+[2026.04.01 17:29:46] Compartment chemostat at local time 26.0
+[2026.04.01 17:29:46] Compartment chemostat running process solveChemostat at local time 26.0
+[2026.04.01 17:29:46] new volume: 1.0
+[2026.04.01 17:29:46] Updating solute boundaries...
+[2026.04.01 17:29:46]  All solute boundaries now updated
+[2026.04.01 17:29:46] solveChemostat: 26.0 -> 27.0 (0.002s)
+[2026.04.01 17:29:46] Memory: 86 MB
+[2026.04.01 17:29:46] New file: ../results//2026.04.01_17.29.37_377_mySim/mySim/mySim_00027.xml
+[2026.04.01 17:29:46] chemostat contains 0 agents
+[2026.04.01 17:29:46] Timer.isRunning()? now = 27.0, end = 50.0, so true
+[2026.04.01 17:29:46] #28 time: 27.0 step: 1.0 end: 50.0
+[2026.04.01 17:29:46] Compartment chemostat at local time 27.0
+[2026.04.01 17:29:46] Compartment chemostat running process solveChemostat at local time 27.0
+[2026.04.01 17:29:46] new volume: 1.0
+[2026.04.01 17:29:46] Updating solute boundaries...
+[2026.04.01 17:29:46]  All solute boundaries now updated
+[2026.04.01 17:29:46] solveChemostat: 27.0 -> 28.0 (0.002s)
+[2026.04.01 17:29:46] Memory: 88 MB
+[2026.04.01 17:29:46] New file: ../results//2026.04.01_17.29.37_377_mySim/mySim/mySim_00028.xml
+[2026.04.01 17:29:46] chemostat contains 0 agents
+[2026.04.01 17:29:46] Timer.isRunning()? now = 28.0, end = 50.0, so true
+[2026.04.01 17:29:46] #29 time: 28.0 step: 1.0 end: 50.0
+[2026.04.01 17:29:46] Compartment chemostat at local time 28.0
+[2026.04.01 17:29:46] Compartment chemostat running process solveChemostat at local time 28.0
+[2026.04.01 17:29:46] new volume: 1.0
+[2026.04.01 17:29:46] Updating solute boundaries...
+[2026.04.01 17:29:46]  All solute boundaries now updated
+[2026.04.01 17:29:46] solveChemostat: 28.0 -> 29.0 (0.002s)
+[2026.04.01 17:29:46] Memory: 90 MB
+[2026.04.01 17:29:46] New file: ../results//2026.04.01_17.29.37_377_mySim/mySim/mySim_00029.xml
+[2026.04.01 17:29:46] chemostat contains 0 agents
+[2026.04.01 17:29:46] Timer.isRunning()? now = 29.0, end = 50.0, so true
+[2026.04.01 17:29:46] #30 time: 29.0 step: 1.0 end: 50.0
+[2026.04.01 17:29:46] Compartment chemostat at local time 29.0
+[2026.04.01 17:29:46] Compartment chemostat running process solveChemostat at local time 29.0
+[2026.04.01 17:29:46] new volume: 1.0
+[2026.04.01 17:29:46] Updating solute boundaries...
+[2026.04.01 17:29:46]  All solute boundaries now updated
+[2026.04.01 17:29:46] solveChemostat: 29.0 -> 30.0 (0.002s)
+[2026.04.01 17:29:46] Memory: 92 MB
+[2026.04.01 17:29:46] New file: ../results//2026.04.01_17.29.37_377_mySim/mySim/mySim_00030.xml
+[2026.04.01 17:29:46] chemostat contains 0 agents
+[2026.04.01 17:29:46] Timer.isRunning()? now = 30.0, end = 50.0, so true
+[2026.04.01 17:29:46] #31 time: 30.0 step: 1.0 end: 50.0
+[2026.04.01 17:29:46] Compartment chemostat at local time 30.0
+[2026.04.01 17:29:46] Compartment chemostat running process solveChemostat at local time 30.0
+[2026.04.01 17:29:46] new volume: 1.0
+[2026.04.01 17:29:46] Updating solute boundaries...
+[2026.04.01 17:29:46]  All solute boundaries now updated
+[2026.04.01 17:29:46] solveChemostat: 30.0 -> 31.0 (0.003s)
+[2026.04.01 17:29:46] Memory: 94 MB
+[2026.04.01 17:29:46] New file: ../results//2026.04.01_17.29.37_377_mySim/mySim/mySim_00031.xml
+[2026.04.01 17:29:46] chemostat contains 0 agents
+[2026.04.01 17:29:46] Timer.isRunning()? now = 31.0, end = 50.0, so true
+[2026.04.01 17:29:46] #32 time: 31.0 step: 1.0 end: 50.0
+[2026.04.01 17:29:46] Compartment chemostat at local time 31.0
+[2026.04.01 17:29:46] Compartment chemostat running process solveChemostat at local time 31.0
+[2026.04.01 17:29:46] new volume: 1.0
+[2026.04.01 17:29:46] Updating solute boundaries...
+[2026.04.01 17:29:46]  All solute boundaries now updated
+[2026.04.01 17:29:46] solveChemostat: 31.0 -> 32.0 (0.002s)
+[2026.04.01 17:29:46] Memory: 96 MB
+[2026.04.01 17:29:46] New file: ../results//2026.04.01_17.29.37_377_mySim/mySim/mySim_00032.xml
+[2026.04.01 17:29:46] chemostat contains 0 agents
+[2026.04.01 17:29:46] Timer.isRunning()? now = 32.0, end = 50.0, so true
+[2026.04.01 17:29:46] #33 time: 32.0 step: 1.0 end: 50.0
+[2026.04.01 17:29:46] Compartment chemostat at local time 32.0
+[2026.04.01 17:29:46] Compartment chemostat running process solveChemostat at local time 32.0
+[2026.04.01 17:29:46] new volume: 1.0
+[2026.04.01 17:29:46] Updating solute boundaries...
+[2026.04.01 17:29:46]  All solute boundaries now updated
+[2026.04.01 17:29:46] solveChemostat: 32.0 -> 33.0 (0.004s)
+[2026.04.01 17:29:46] Memory: 98 MB
+[2026.04.01 17:29:46] New file: ../results//2026.04.01_17.29.37_377_mySim/mySim/mySim_00033.xml
+[2026.04.01 17:29:46] chemostat contains 0 agents
+[2026.04.01 17:29:46] Timer.isRunning()? now = 33.0, end = 50.0, so true
+[2026.04.01 17:29:46] #34 time: 33.0 step: 1.0 end: 50.0
+[2026.04.01 17:29:46] Compartment chemostat at local time 33.0
+[2026.04.01 17:29:46] Compartment chemostat running process solveChemostat at local time 33.0
+[2026.04.01 17:29:46] new volume: 1.0
+[2026.04.01 17:29:46] Updating solute boundaries...
+[2026.04.01 17:29:46]  All solute boundaries now updated
+[2026.04.01 17:29:46] solveChemostat: 33.0 -> 34.0 (0.002s)
+[2026.04.01 17:29:46] Memory: 100 MB
+[2026.04.01 17:29:46] New file: ../results//2026.04.01_17.29.37_377_mySim/mySim/mySim_00034.xml
+[2026.04.01 17:29:46] chemostat contains 0 agents
+[2026.04.01 17:29:46] Timer.isRunning()? now = 34.0, end = 50.0, so true
+[2026.04.01 17:29:46] #35 time: 34.0 step: 1.0 end: 50.0
+[2026.04.01 17:29:46] Compartment chemostat at local time 34.0
+[2026.04.01 17:29:46] Compartment chemostat running process solveChemostat at local time 34.0
+[2026.04.01 17:29:46] new volume: 1.0
+[2026.04.01 17:29:46] Updating solute boundaries...
+[2026.04.01 17:29:46]  All solute boundaries now updated
+[2026.04.01 17:29:46] solveChemostat: 34.0 -> 35.0 (0.002s)
+[2026.04.01 17:29:46] Memory: 102 MB
+[2026.04.01 17:29:46] New file: ../results//2026.04.01_17.29.37_377_mySim/mySim/mySim_00035.xml
+[2026.04.01 17:29:46] chemostat contains 0 agents
+[2026.04.01 17:29:46] Timer.isRunning()? now = 35.0, end = 50.0, so true
+[2026.04.01 17:29:46] #36 time: 35.0 step: 1.0 end: 50.0
+[2026.04.01 17:29:46] Compartment chemostat at local time 35.0
+[2026.04.01 17:29:46] Compartment chemostat running process solveChemostat at local time 35.0
+[2026.04.01 17:29:46] new volume: 1.0
+[2026.04.01 17:29:46] Updating solute boundaries...
+[2026.04.01 17:29:46]  All solute boundaries now updated
+[2026.04.01 17:29:46] solveChemostat: 35.0 -> 36.0 (0.001s)
+[2026.04.01 17:29:46] Memory: 104 MB
+[2026.04.01 17:29:46] New file: ../results//2026.04.01_17.29.37_377_mySim/mySim/mySim_00036.xml
+[2026.04.01 17:29:46] chemostat contains 0 agents
+[2026.04.01 17:29:46] Timer.isRunning()? now = 36.0, end = 50.0, so true
+[2026.04.01 17:29:46] #37 time: 36.0 step: 1.0 end: 50.0
+[2026.04.01 17:29:46] Compartment chemostat at local time 36.0
+[2026.04.01 17:29:46] Compartment chemostat running process solveChemostat at local time 36.0
+[2026.04.01 17:29:46] new volume: 1.0
+[2026.04.01 17:29:46] Updating solute boundaries...
+[2026.04.01 17:29:46]  All solute boundaries now updated
+[2026.04.01 17:29:46] solveChemostat: 36.0 -> 37.0 (0.001s)
+[2026.04.01 17:29:46] Memory: 106 MB
+[2026.04.01 17:29:46] New file: ../results//2026.04.01_17.29.37_377_mySim/mySim/mySim_00037.xml
+[2026.04.01 17:29:46] chemostat contains 0 agents
+[2026.04.01 17:29:46] Timer.isRunning()? now = 37.0, end = 50.0, so true
+[2026.04.01 17:29:46] #38 time: 37.0 step: 1.0 end: 50.0
+[2026.04.01 17:29:46] Compartment chemostat at local time 37.0
+[2026.04.01 17:29:46] Compartment chemostat running process solveChemostat at local time 37.0
+[2026.04.01 17:29:46] new volume: 1.0
+[2026.04.01 17:29:46] Updating solute boundaries...
+[2026.04.01 17:29:46]  All solute boundaries now updated
+[2026.04.01 17:29:46] solveChemostat: 37.0 -> 38.0 (0.002s)
+[2026.04.01 17:29:46] Memory: 108 MB
+[2026.04.01 17:29:46] New file: ../results//2026.04.01_17.29.37_377_mySim/mySim/mySim_00038.xml
+[2026.04.01 17:29:46] chemostat contains 0 agents
+[2026.04.01 17:29:46] Timer.isRunning()? now = 38.0, end = 50.0, so true
+[2026.04.01 17:29:46] #39 time: 38.0 step: 1.0 end: 50.0
+[2026.04.01 17:29:46] Compartment chemostat at local time 38.0
+[2026.04.01 17:29:46] Compartment chemostat running process solveChemostat at local time 38.0
+[2026.04.01 17:29:46] new volume: 1.0
+[2026.04.01 17:29:46] Updating solute boundaries...
+[2026.04.01 17:29:46]  All solute boundaries now updated
+[2026.04.01 17:29:46] solveChemostat: 38.0 -> 39.0 (0.002s)
+[2026.04.01 17:29:46] Memory: 110 MB
+[2026.04.01 17:29:46] New file: ../results//2026.04.01_17.29.37_377_mySim/mySim/mySim_00039.xml
+[2026.04.01 17:29:46] chemostat contains 0 agents
+[2026.04.01 17:29:46] Timer.isRunning()? now = 39.0, end = 50.0, so true
+[2026.04.01 17:29:46] #40 time: 39.0 step: 1.0 end: 50.0
+[2026.04.01 17:29:46] Compartment chemostat at local time 39.0
+[2026.04.01 17:29:46] Compartment chemostat running process solveChemostat at local time 39.0
+[2026.04.01 17:29:46] new volume: 1.0
+[2026.04.01 17:29:46] Updating solute boundaries...
+[2026.04.01 17:29:46]  All solute boundaries now updated
+[2026.04.01 17:29:46] solveChemostat: 39.0 -> 40.0 (0.001s)
+[2026.04.01 17:29:46] Memory: 112 MB
+[2026.04.01 17:29:46] New file: ../results//2026.04.01_17.29.37_377_mySim/mySim/mySim_00040.xml
+[2026.04.01 17:29:46] chemostat contains 0 agents
+[2026.04.01 17:29:46] Timer.isRunning()? now = 40.0, end = 50.0, so true
+[2026.04.01 17:29:46] #41 time: 40.0 step: 1.0 end: 50.0
+[2026.04.01 17:29:46] Compartment chemostat at local time 40.0
+[2026.04.01 17:29:46] Compartment chemostat running process solveChemostat at local time 40.0
+[2026.04.01 17:29:46] new volume: 1.0
+[2026.04.01 17:29:46] Updating solute boundaries...
+[2026.04.01 17:29:46]  All solute boundaries now updated
+[2026.04.01 17:29:46] solveChemostat: 40.0 -> 41.0 (0.001s)
+[2026.04.01 17:29:46] Memory: 114 MB
+[2026.04.01 17:29:46] New file: ../results//2026.04.01_17.29.37_377_mySim/mySim/mySim_00041.xml
+[2026.04.01 17:29:46] chemostat contains 0 agents
+[2026.04.01 17:29:46] Timer.isRunning()? now = 41.0, end = 50.0, so true
+[2026.04.01 17:29:46] #42 time: 41.0 step: 1.0 end: 50.0
+[2026.04.01 17:29:46] Compartment chemostat at local time 41.0
+[2026.04.01 17:29:46] Compartment chemostat running process solveChemostat at local time 41.0
+[2026.04.01 17:29:46] new volume: 1.0
+[2026.04.01 17:29:46] Updating solute boundaries...
+[2026.04.01 17:29:46]  All solute boundaries now updated
+[2026.04.01 17:29:46] solveChemostat: 41.0 -> 42.0 (0.006s)
+[2026.04.01 17:29:46] Memory: 23 MB
+[2026.04.01 17:29:46] New file: ../results//2026.04.01_17.29.37_377_mySim/mySim/mySim_00042.xml
+[2026.04.01 17:29:46] chemostat contains 0 agents
+[2026.04.01 17:29:46] Timer.isRunning()? now = 42.0, end = 50.0, so true
+[2026.04.01 17:29:46] #43 time: 42.0 step: 1.0 end: 50.0
+[2026.04.01 17:29:46] Compartment chemostat at local time 42.0
+[2026.04.01 17:29:46] Compartment chemostat running process solveChemostat at local time 42.0
+[2026.04.01 17:29:46] new volume: 1.0
+[2026.04.01 17:29:46] Updating solute boundaries...
+[2026.04.01 17:29:46]  All solute boundaries now updated
+[2026.04.01 17:29:46] solveChemostat: 42.0 -> 43.0 (0.001s)
+[2026.04.01 17:29:46] Memory: 25 MB
+[2026.04.01 17:29:46] New file: ../results//2026.04.01_17.29.37_377_mySim/mySim/mySim_00043.xml
+[2026.04.01 17:29:46] chemostat contains 0 agents
+[2026.04.01 17:29:46] Timer.isRunning()? now = 43.0, end = 50.0, so true
+[2026.04.01 17:29:46] #44 time: 43.0 step: 1.0 end: 50.0
+[2026.04.01 17:29:46] Compartment chemostat at local time 43.0
+[2026.04.01 17:29:46] Compartment chemostat running process solveChemostat at local time 43.0
+[2026.04.01 17:29:46] new volume: 1.0
+[2026.04.01 17:29:46] Updating solute boundaries...
+[2026.04.01 17:29:46]  All solute boundaries now updated
+[2026.04.01 17:29:46] solveChemostat: 43.0 -> 44.0 (0.001s)
+[2026.04.01 17:29:46] Memory: 27 MB
+[2026.04.01 17:29:46] New file: ../results//2026.04.01_17.29.37_377_mySim/mySim/mySim_00044.xml
+[2026.04.01 17:29:46] chemostat contains 0 agents
+[2026.04.01 17:29:46] Timer.isRunning()? now = 44.0, end = 50.0, so true
+[2026.04.01 17:29:46] #45 time: 44.0 step: 1.0 end: 50.0
+[2026.04.01 17:29:46] Compartment chemostat at local time 44.0
+[2026.04.01 17:29:46] Compartment chemostat running process solveChemostat at local time 44.0
+[2026.04.01 17:29:46] new volume: 1.0
+[2026.04.01 17:29:46] Updating solute boundaries...
+[2026.04.01 17:29:46]  All solute boundaries now updated
+[2026.04.01 17:29:46] solveChemostat: 44.0 -> 45.0 (0.001s)
+[2026.04.01 17:29:46] Memory: 30 MB
+[2026.04.01 17:29:46] New file: ../results//2026.04.01_17.29.37_377_mySim/mySim/mySim_00045.xml
+[2026.04.01 17:29:46] chemostat contains 0 agents
+[2026.04.01 17:29:46] Timer.isRunning()? now = 45.0, end = 50.0, so true
+[2026.04.01 17:29:46] #46 time: 45.0 step: 1.0 end: 50.0
+[2026.04.01 17:29:46] Compartment chemostat at local time 45.0
+[2026.04.01 17:29:46] Compartment chemostat running process solveChemostat at local time 45.0
+[2026.04.01 17:29:46] new volume: 1.0
+[2026.04.01 17:29:46] Updating solute boundaries...
+[2026.04.01 17:29:46]  All solute boundaries now updated
+[2026.04.01 17:29:46] solveChemostat: 45.0 -> 46.0 (0.002s)
+[2026.04.01 17:29:46] Memory: 33 MB
+[2026.04.01 17:29:46] New file: ../results//2026.04.01_17.29.37_377_mySim/mySim/mySim_00046.xml
+[2026.04.01 17:29:46] chemostat contains 0 agents
+[2026.04.01 17:29:46] Timer.isRunning()? now = 46.0, end = 50.0, so true
+[2026.04.01 17:29:46] #47 time: 46.0 step: 1.0 end: 50.0
+[2026.04.01 17:29:46] Compartment chemostat at local time 46.0
+[2026.04.01 17:29:46] Compartment chemostat running process solveChemostat at local time 46.0
+[2026.04.01 17:29:46] new volume: 1.0
+[2026.04.01 17:29:46] Updating solute boundaries...
+[2026.04.01 17:29:46]  All solute boundaries now updated
+[2026.04.01 17:29:46] solveChemostat: 46.0 -> 47.0 (0.001s)
+[2026.04.01 17:29:46] Memory: 34 MB
+[2026.04.01 17:29:46] New file: ../results//2026.04.01_17.29.37_377_mySim/mySim/mySim_00047.xml
+[2026.04.01 17:29:46] chemostat contains 0 agents
+[2026.04.01 17:29:46] Timer.isRunning()? now = 47.0, end = 50.0, so true
+[2026.04.01 17:29:46] #48 time: 47.0 step: 1.0 end: 50.0
+[2026.04.01 17:29:46] Compartment chemostat at local time 47.0
+[2026.04.01 17:29:46] Compartment chemostat running process solveChemostat at local time 47.0
+[2026.04.01 17:29:46] new volume: 1.0
+[2026.04.01 17:29:46] Updating solute boundaries...
+[2026.04.01 17:29:46]  All solute boundaries now updated
+[2026.04.01 17:29:46] solveChemostat: 47.0 -> 48.0 (0.001s)
+[2026.04.01 17:29:46] Memory: 36 MB
+[2026.04.01 17:29:46] New file: ../results//2026.04.01_17.29.37_377_mySim/mySim/mySim_00048.xml
+[2026.04.01 17:29:46] chemostat contains 0 agents
+[2026.04.01 17:29:46] Timer.isRunning()? now = 48.0, end = 50.0, so true
+[2026.04.01 17:29:46] #49 time: 48.0 step: 1.0 end: 50.0
+[2026.04.01 17:29:46] Compartment chemostat at local time 48.0
+[2026.04.01 17:29:46] Compartment chemostat running process solveChemostat at local time 48.0
+[2026.04.01 17:29:46] new volume: 1.0
+[2026.04.01 17:29:46] Updating solute boundaries...
+[2026.04.01 17:29:46]  All solute boundaries now updated
+[2026.04.01 17:29:46] solveChemostat: 48.0 -> 49.0 (0.001s)
+[2026.04.01 17:29:46] Memory: 38 MB
+[2026.04.01 17:29:46] New file: ../results//2026.04.01_17.29.37_377_mySim/mySim/mySim_00049.xml
+[2026.04.01 17:29:46] chemostat contains 0 agents
+[2026.04.01 17:29:46] Timer.isRunning()? now = 49.0, end = 50.0, so true
+[2026.04.01 17:29:46] #50 time: 49.0 step: 1.0 end: 50.0
+[2026.04.01 17:29:46] Compartment chemostat at local time 49.0
+[2026.04.01 17:29:46] Compartment chemostat running process solveChemostat at local time 49.0
+[2026.04.01 17:29:46] new volume: 1.0
+[2026.04.01 17:29:46] Updating solute boundaries...
+[2026.04.01 17:29:46]  All solute boundaries now updated
+[2026.04.01 17:29:46] solveChemostat: 49.0 -> 50.0 (0.002s)
+[2026.04.01 17:29:46] Memory: 40 MB
+[2026.04.01 17:29:46] New file: ../results//2026.04.01_17.29.37_377_mySim/mySim/mySim_00050.xml
+[2026.04.01 17:29:46] chemostat contains 0 agents
+[2026.04.01 17:29:46] Timer.isRunning()? now = 50.0, end = 50.0, so false
+[2026.04.01 17:29:46] COMPARTMENT: chemostat
+[2026.04.01 17:29:46] solute1:
+[2026.04.01 17:29:46] 0.013475894110478356
+[2026.04.01 17:29:46] solute2:
+[2026.04.01 17:29:46] 2.9932620529447633
+[2026.04.01 17:29:46] 0 agents
+[2026.04.01 17:29:46] New file: ../results//2026.04.01_17.29.37_377_mySim//report.rmd
+[2026.04.01 17:29:46] New file: ../results//2026.04.01_17.29.37_377_mySim//speciesDiagram.dot
+[2026.04.01 17:29:46] New file: ../results//2026.04.01_17.29.37_377_mySim//reactionDiagram_chemostat.dot
+[2026.04.01 17:29:46] Time: 50.0 Simulation finished in 0.447 seconds
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+[2026.04.01 17:29:46] [XML OUTPUT] took 0.0 seconds (0.0%)
+[2026.04.01 17:29:46] chemostat : solveChemostat took 0.156 seconds (100.00000000000001%)
+[2026.04.01 17:34:54] Initiating from: C:\git\iDynoMics_2\iDynoMiCS-2\protocol\jjgrosfeld\20260210_DRI Ratio Test\20260226_DRI Ratio 1 100 50 midnutr.xml
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+[2026.04.01 17:34:59] Launching simulation!
+[2026.04.01 17:28:49] Reporting at default log level NORMAL as simulation level was not yet identified.
+[2026.04.01 17:28:49] Initiating from: C:\git\iDynoMics_2\iDynoMiCS-2\protocol\jjgrosfeld\20260210_DRI Ratio Test\20260226_DRI Ratio 1 50 100 midnutr.xml
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+[2026.04.01 17:34:59] Timer.isRunning()? now = 0.0, end = 0.0, so false
+[2026.04.01 17:34:59] New file: null/report.rmd
+[2026.04.01 17:34:59] New file: null/speciesDiagram.dot
+[2026.04.01 17:34:59] Time: 0.0 Simulation finished in 0.003 seconds
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+[2026.04.01 17:34:59] [XML OUTPUT] took 0.0 seconds (NaN%)
+[2026.04.01 18:21:35] Initiating from: C:\git\iDynoMics_2\iDynoMiCS-2\protocol\jjgrosfeld\20260210_DRI Ratio Test\20260226_DRI Ratio 1 50 100 midnutr.xml
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+[2026.04.01 18:21:35] Storing results in ../results//2026.04.01_18.21.35_865_DRI ratio 1 25 50 midnutr/
+[2026.04.01 18:21:35] Random seed: 12345
+[2026.04.01 18:21:35] Warning: no departure process set.
+[2026.04.01 17:28:49] Reporting at default log level NORMAL as simulation level was not yet identified.
+[2026.04.01 17:28:49] Initiating from: C:\git\iDynoMics_2\iDynoMiCS-2\protocol\jjgrosfeld\20260210_DRI Ratio Test\20260226_DRI Ratio 1 50 100 midnutr.xml
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+[2026.04.01 18:22:43] #1 time: 0.0 step: 60.0 end: 21600.0
+[2026.04.01 18:22:43] spawnChemostat contains 70 agents
+[2026.04.01 18:22:43] bulkChemostat contains 0 agents
+[2026.04.01 18:22:43] biofilmCompartment contains 0 agents
+[2026.04.01 18:22:43] #2 time: 60.0 step: 60.0 end: 21600.0
+[2026.04.01 18:22:51] simulation stopping by user request...
+[2026.04.02 11:09:10] Initiating from: C:\git\iDynoMics_2\iDynoMiCS-2\protocol\plasmid_test.xml
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+[2026.04.01 17:28:49] Reporting at default log level NORMAL as simulation level was not yet identified.
+[2026.04.01 17:28:49] Initiating from: C:\git\iDynoMics_2\iDynoMiCS-2\protocol\jjgrosfeld\20260210_DRI Ratio Test\20260226_DRI Ratio 1 50 100 midnutr.xml
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+[2026.04.02 11:09:16] Time: 0.0 Simulation finished in 0.002 seconds
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+[2026.04.02 11:09:16] [XML OUTPUT] took 0.0 seconds (NaN%)
+[2026.04.02 11:09:41] simulation stopping by user request...
+[2026.04.02 11:09:42] simulation stopping by user request...
+[2026.04.02 13:52:44] iDynoMiCS 2.0.250710 (July 2025)
+Output level is NORMAL, starting at [2026.04.02 13:52:44] 
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+[2026.04.02 13:52:42] Reporting at default log level NORMAL as simulation level was not yet identified.
+[2026.04.02 13:52:42] Initiating from: C:\git\iDynoMics_2\iDynoMiCS-2\protocol\plasmid_test.xml
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+[2026.04.02 13:52:44] Time: 0.0 Simulation finished in 0.003 seconds
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+[2026.04.02 13:52:44] [XML OUTPUT] took 0.0 seconds (NaN%)
+[2026.04.02 13:52:54] simulation stopping by user request...

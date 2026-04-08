@@ -1,0 +1,100 @@
+---
+title: "DRI ratio 1 25 50 midnutr simulation report"
+date: "[2026.04.01] "
+output:
+  html_document: default
+---
+#Model structure 
+
+##Species library 
+
+```{r, echo=FALSE}
+packageList <- c("DiagrammeR")
+packagesToInstall <- packageList[!(packageList %in% installed.packages()[,"Package"])]
+if(length(packagesToInstall))
+	 install.packages(packagesToInstall)
+if (!any(search() == "package:DiagrammeR"))
+	 library(DiagrammeR)
+grViz("speciesDiagram.dot")
+```
+
+##Chemical interactions 
+
+##microbial and chemical species 
+
+
+---
+title: "DRI ratio 1 50 25 midnutr simulation report"
+date: "[2026.04.01] "
+output:
+  html_document: default
+---
+#Model structure 
+
+##Species library 
+
+```{r, echo=FALSE}
+packageList <- c("DiagrammeR")
+packagesToInstall <- packageList[!(packageList %in% installed.packages()[,"Package"])]
+if(length(packagesToInstall))
+	 install.packages(packagesToInstall)
+if (!any(search() == "package:DiagrammeR"))
+	 library(DiagrammeR)
+grViz("speciesDiagram.dot")
+```
+
+##Chemical interactions 
+
+##microbial and chemical species 
+
+
+---
+title: "plasmid_test simulation report"
+date: "[2026.04.02] "
+output:
+  html_document: default
+---
+#Model structure 
+
+##Species library 
+
+```{r, echo=FALSE}
+packageList <- c("DiagrammeR")
+packagesToInstall <- packageList[!(packageList %in% installed.packages()[,"Package"])]
+if(length(packagesToInstall))
+	 install.packages(packagesToInstall)
+if (!any(search() == "package:DiagrammeR"))
+	 library(DiagrammeR)
+grViz("speciesDiagram.dot")
+```
+
+##Chemical interactions 
+
+##microbial and chemical species 
+
+
+---
+title: "plasmid_test simulation report"
+date: "[2026.04.02] "
+output:
+  html_document: default
+---
+#Model structure 
+
+##Species library 
+
+```{r, echo=FALSE}
+packageList <- c("DiagrammeR")
+packagesToInstall <- packageList[!(packageList %in% installed.packages()[,"Package"])]
+if(length(packagesToInstall))
+	 install.packages(packagesToInstall)
+if (!any(search() == "package:DiagrammeR"))
+	 library(DiagrammeR)
+grViz("speciesDiagram.dot")
+```
+
+##Chemical interactions 
+
+##microbial and chemical species 
+
+
