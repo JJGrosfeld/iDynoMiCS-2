@@ -1,0 +1,140 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<document>
+	<simulation name="3D Simple" outputfolder="../results" log="DEBUG" randomSeed="12345"
+		configuration="config\alternative_colouring.cfg">
+		<timer stepSize="1 [h]" endOfSimulation="1 [d]" />
+		<speciesLib>		
+			<species name="coccoid">
+				<aspect name="density" 			type="PRIMARY" class="Double" value="1" />
+				<aspect name="surfaces"			type="CALCULATED"	class="AgentSurfaces"	/>
+				<aspect name="divisionMass"		class="Double"		value="0.5" 			/>
+				<aspect name="divide" 			type="EVENT" 		class="CoccoidDivision"	/>
+				<aspect name="updateBody" 		type="EVENT" 		class="UpdateBody" />
+				<aspect name="volume" 			type="CALCULATED" 	class="SimpleVolumeState" />
+				<aspect name="radius" 			type="CALCULATED" 	class="CoccoidRadius" />
+			</species>		
+			<species name="pseudomonas">
+				<speciesModule name="coccoid" />
+				<aspect name="reactions" type="PRIMARY" class="InstantiableList">
+					<list class="RegularReaction" nodeLabel="reaction"
+					entryClass="RegularReaction" keyClass="string" keyLabel="name">
+						<reaction name="growthReact" comment="Beyenal 2003">
+							<expression value="mass * mumax *
+							(carbon / (carbon + KS) )"> 
+								<constant name="KS" value="0.01 [mg/l]"/>
+								<constant name="mumax" 	value="1 [h-1]"/>	
+							</expression>	
+							<stoichiometric component="mass" coefficient="1" />
+							<stoichiometric component="carbon" coefficient="-1.5" />
+						</reaction>
+					</list>
+				</aspect>
+			</species>			
+			<species name="recipient">
+				<speciesModule name="pseudomonas"/>
+				<aspect name="pigment" type="PRIMARY" class="String" value="RED" />
+			</species>
+		</speciesLib>
+		
+
+		<compartment name ="bulkChemostat" priority="2" >
+			<shape class="Dimensionless" volume="1e9">
+				<boundary class="constantConcentrationToChemostat" volumeFlowRate="1.0E6" >
+					<solute name="carbon"  concentration="2.0 [mg/l]" defaultDiffusivity="36000" /> 
+				</boundary>
+				<boundary class="chemostatOut" volumeFlowRate="1.0E6"
+					partnerCompartment="biofilmCompartment">
+				</boundary>
+			</shape>
+			<solutes>
+				<solute name="carbon" concentration="2.0 [mg/l]" defaultDiffusivity="36000" />
+			</solutes>
+			<processManagers>
+			</processManagers>
+		</compartment>
+		
+		<compartment name ="spawnChemostat" priority ="1">
+			<shape class="Dimensionless" volume="1.0e3"/>
+			<spawn class="RandomSpawner" domain="32.0, 32.0" priority="0"
+				   number="50" morphology="COCCOID">
+				   <templateAgent>
+						<aspect name="species" type="PRIMARY" class="String" value="recipient" />
+						<aspect name="mass" type="PRIMARY" class="Double" value="0.2" />
+				   </templateAgent>
+			</spawn>
+			<processManagers>
+				<process name="departure" class="AgentsLeaveChemostat" priority = "0"
+					firstStep="0.0">
+					<aspect name="removalRate" type="PRIMARY" class="Double" value="0.001"/>
+					<aspect name="destinationNames" type="PRIMARY" class="InstantiableMap" >
+						<map entryClass="Double" keyType="String">
+							<item key="biofilmCompartment" value="1.0"/>
+						</map>
+					</aspect>
+				</process>
+				<process name="summary" class="Summary"  priority="2"
+					firstStep="0.0">
+					<aspect name="includeHeader" type="PRIMARY" class="Boolean" value="TRUE" />
+					<aspect name="tableSpecification" type="PRIMARY" class="String"
+					value="agents ? species == donor | agents ? species == recipient" />
+					<aspect name="fileName" type="PRIMARY" class="String" value="spawn" />	
+				</process>
+			</processManagers>
+		</compartment>
+		
+		<compartment name="biofilmCompartment" priority="1" tree="SPLITTREE"> 
+			<shape class="Rectangle" resolutionCalculator="MgFASResolution" nodeSystem="true">
+				<dimension name="X" isCyclic="true" targetResolution="2.0" max="64.0 [um]"/>
+				<dimension name="Y" isCyclic="false" targetResolution="2.0" max="64.0 [um]">
+					<boundary extreme="0" class="SolidBoundary" />
+					<boundary extreme="1" class="BiofilmBoundaryLayer" partnerCompartment="bulkChemostat" layerThickness="16.0" />
+				</dimension>
+			</shape>
+			<solutes>
+				<solute name="carbon" concentration="0.0 [mg/l]" defaultDiffusivity="36000" />
+			</solutes>
+			<!-- Processes -->
+			<processManagers>
+				<process name="povWriter" class="GraphicalOutput"  priority="-3"
+					firstStep="0.0"  timerStepSize="1 [h]">
+					<aspect name="outputWriter" type="PRIMARY" class="String" value="PovExport" />
+				</process>
+				<process name="summary" class="Summary"  priority="2"
+					firstStep="0.0">
+					<aspect name="includeHeader" type="PRIMARY" class="Boolean" value="TRUE" />
+					<aspect name="tableSpecification" type="PRIMARY" class="String"
+					value="agents ? species == donor | agents ? species == recipient | %carbon" />
+					<aspect name="fileName" type="PRIMARY" class="String" value="biofilm" />				
+				</process>
+				<process name="arrival" class="AgentAttachmentRandomWalk" priority = "0" >
+					<aspect name="dimensionName" type="PRIMARY" class="String" value="Y" />
+					<aspect name="extreme" type="PRIMARY" class="Integer" value="1" />
+					<aspect name="stepSize" type="PRIMARY" class="Double" value="2.0" />
+					<aspect name="#curPullDist" type="PRIMARY" class="Double" value="1.0" />
+					<aspect name="originNames" type="PRIMARY" class="InstantiableList">
+					<list class="InstantiableList" nodeLabel="origin" entryClass="String" keyClass="String" keyLabel="name">
+						<origin name="origin" value="spawnChemostat"/>
+					</list>
+					</aspect>
+				</process>
+				<process name="PDEWrapper" class="PDEWrapper"  priority="2">
+					<aspect name="absoluteTolerance" type="PRIMARY" class="Double" value="1.0e-15" />
+					<aspect name="relativeTolerance" type="PRIMARY" class="Double" value="1.0e-10" />
+					<aspect name="vCycles" class="Integer" value="20" />
+					<aspect name="preSteps" class="Integer" value="10" />
+					<aspect name="coarseSteps" class="Integer" value="3" />
+					<aspect name="postSteps" class="Integer" value="10" />
+					<aspect name="autoVcycleAdjust" class="Boolean" value="true" /> /> 
+				</process>
+				<process name="agentRelax"	class="AgentRelaxation" priority="0"
+						 firstStep="0.0">
+					<aspect name="maxAgentOverlap" class="Double" value="0.15 [um]" />
+					<aspect name="moveGranularity" class="Double" value="0.25" />
+					<aspect name="stressThreshold" class="Double" value="0.05 [fN]" />
+					<aspect name="maxMovement" class="Double" value="0.15" />
+					<aspect name="maxIterations" class="Integer" value="1000" />
+				</process>
+			</processManagers>
+		</compartment>
+	</simulation>
+</document>

@@ -1,0 +1,133 @@
+{
+    // Use IntelliSense to learn about possible attributes.
+    // Hover to view descriptions of existing attributes.
+    // For more information, visit: https://go.microsoft.com/fwlink/?linkid=830387
+    "version": "0.2.0",
+    "configurations": [
+        {
+            "type": "java",
+            "name": "Current File",
+            "request": "launch",
+            "mainClass": "${file}"
+        },
+        {
+            "type": "java",
+            "name": "Tester",
+            "request": "launch",
+            "mainClass": "debugTools.Tester",
+            "projectName": "iDynoMiCS"
+        },
+        {
+            "type": "java",
+            "name": "NavigatorGui",
+            "request": "launch",
+            "mainClass": "gui.navigator.NavigatorGui",
+            "projectName": "iDynoMiCS"
+        },
+        {
+            "type": "java",
+            "name": "Idynomics",
+            "request": "launch",
+            "mainClass": "idynomics.Idynomics",
+            "projectName": "iDynoMiCS"
+        },
+        {
+            "type": "java",
+            "name": "ConsoleLaunch",
+            "request": "launch",
+            "mainClass": "idynomics.launchable.ConsoleLaunch",
+            "projectName": "iDynoMiCS"
+        },
+        {
+            "type": "java",
+            "name": "GuiLaunch",
+            "request": "launch",
+            "mainClass": "idynomics.launchable.GuiLaunch",
+            "projectName": "iDynoMiCS"
+        },
+        {
+            "type": "java",
+            "name": "GaTester",
+            "request": "launch",
+            "mainClass": "optimization.GaTester",
+            "projectName": "iDynoMiCS"
+        },
+        {
+            "type": "java",
+            "name": "Caller",
+            "request": "launch",
+            "mainClass": "render.Caller",
+            "projectName": "iDynoMiCS"
+        },
+        {
+            "type": "java",
+            "name": "ProtocolCreater",
+            "request": "launch",
+            "mainClass": "sensitivityAnalysis.ProtocolCreater",
+            "projectName": "iDynoMiCS"
+        },
+        {
+            "type": "java",
+            "name": "AgentStateExamples",
+            "request": "launch",
+            "mainClass": "test.other.AgentStateExamples",
+            "projectName": "iDynoMiCS"
+        },
+        {
+            "type": "java",
+            "name": "ArrayTest",
+            "request": "launch",
+            "mainClass": "test.other.ArrayTest",
+            "projectName": "iDynoMiCS"
+        },
+        {
+            "type": "java",
+            "name": "BoxDebug",
+            "request": "launch",
+            "mainClass": "test.other.BoxDebug",
+            "projectName": "iDynoMiCS"
+        },
+        {
+            "type": "java",
+            "name": "ExiTesting",
+            "request": "launch",
+            "mainClass": "test.other.ExiTesting",
+            "projectName": "iDynoMiCS"
+        },
+        {
+            "type": "java",
+            "name": "ExpressionTesting",
+            "request": "launch",
+            "mainClass": "test.other.ExpressionTesting",
+            "projectName": "iDynoMiCS"
+        },
+        {
+            "type": "java",
+            "name": "LsodaTest",
+            "request": "launch",
+            "mainClass": "test.other.LsodaTest",
+            "projectName": "iDynoMiCS"
+        },
+        {
+            "type": "java",
+            "name": "PDEBenchmark",
+            "request": "launch",
+            "mainClass": "test.other.PDEBenchmark",
+            "projectName": "iDynoMiCS"
+        },
+        {
+            "type": "java",
+            "name": "ScanPackageTest",
+            "request": "launch",
+            "mainClass": "test.other.ScanPackageTest",
+            "projectName": "iDynoMiCS"
+        },
+        {
+            "type": "java",
+            "name": "TestingUnits",
+            "request": "launch",
+            "mainClass": "test.other.TestingUnits",
+            "projectName": "iDynoMiCS"
+        }
+    ]
+}
