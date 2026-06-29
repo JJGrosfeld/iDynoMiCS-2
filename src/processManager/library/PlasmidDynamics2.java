@@ -49,7 +49,7 @@ public class PlasmidDynamics2 extends ProcessManager {
                     vector.set(AspectRef.transferProbability, 1.0);
                 }
             }
-            vectors.removeIf(vector -> (this.getTimeForNextStep() < vector.getDouble(AspectRef.readyToDonate)) );
+            vectors.removeIf(vector -> (this.getTimeForNextStep() < vector.getDouble(AspectRef.readyToDonate)) ); //JG: so vector is not removed when ready to donate before end of timestep
             // hence we assume there is a separate cooldown for each plasmid
 
             if ( !vectors.isEmpty() ) {
@@ -69,7 +69,10 @@ public class PlasmidDynamics2 extends ProcessManager {
                         break;
 
                     double testTally = vector.getDouble(AspectRef.scanSpeed) * this.getTimeStepSize();
+                    if( (this.getTimeForNextStep() - this.getTimeStepSize()) <  vector.getDouble(AspectRef.readyToDonate))
+                        testTally = vector.getDouble(AspectRef.scanSpeed) * (this.getTimeForNextStep() - vector.getDouble(AspectRef.readyToDonate)); //EDIT JG: Here the testTally is adjusted for the timewindow in which vector is ready to donate (if not ready at start of timestep)
                     double totalTally = testTally;
+                    
                     /* we loop instead of calculating complement rule probability
                     such that we can calculate cooldown time more accurately */
                     while ( testTally > 0.0) {
@@ -83,17 +86,23 @@ public class PlasmidDynamics2 extends ProcessManager {
                                     Helper.uniformWeights( neighbors.size() ), ExtraMath.getUniRandDbl());
 
                             double now = this.getTimeForNextStep() - (testTally/totalTally) * this.getTimeStepSize();
-                            Agent receiverVector = new Agent(vector);
+                            Agent receiverVector = new Agent(vector); 
                             // cooldown for transconjugant, FIXME we'll want to make this a separate receiver cooldown probably
                             receiverVector.set(AspectRef.readyToDonate, now + vector.getDouble(AspectRef.transferCooldown));
                             selected.addVector(receiverVector);
+                            Log.out(Log.Tier.NORMAL, "Vector (ID:" + vector.identity() + ") transferred from Donor (ID:" + donor.identity() + ") to Recipient (ID:" + selected.identity() +
+                                    ") at time " + now);
                             // cooldown for donor
                             vector.set(AspectRef.readyToDonate, now + vector.getDouble(AspectRef.transferCooldown));
+                            testTally -=  totalTally *  (vector.getDouble(AspectRef.transferCooldown) / this.getTimeStepSize()); // EDIT JG: after transfer, the tally is be updated by "Tally -= totalTally * transferCooldown/Timestepsize"
+                            // EDIT JG: update list of neighbours to prevent duplicate transfers within timestep
+                            neighbors.removeIf(agent ->
+                                !this.agentCompatibility(agent,vector.getString(AspectRef.incGroup)));
                         }
-                        testTally -= 1.0;
+                        testTally -= 1.0; // JG: this should remain, even when successful transfer, as the duration of 1 transfer is assumed to correspond with 1 tally (discuss whether that's correct)
                     }
 
-                }
+                } 
             }
 
         }
