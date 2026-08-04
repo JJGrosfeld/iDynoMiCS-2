@@ -26,6 +26,9 @@ public class PlasmidDynamics2 extends ProcessManager {
             /* check vectors, set a readyToDonate time if none is set, remove vectors that are not ready from list */
             List<Agent> vectors = Helper.shuffledCopy( donor.getVectors() );
             for (Agent vector : vectors ) {
+                /*
+                 * Vector params
+                 */
                 if ( !vector.isAspect(AspectRef.readyToDonate ))
                     vector.set(AspectRef.readyToDonate, this.getTimeForNextStep()-this.getTimeStepSize());
                 if (!vector.isAspect(AspectRef.transferCooldown ))
@@ -48,6 +51,18 @@ public class PlasmidDynamics2 extends ProcessManager {
                     }
                     vector.set(AspectRef.transferProbability, 1.0);
                 }
+                /*
+                 * donor params
+                 */
+                if (!donor.isAspect(AspectRef.growthTone ))
+                {
+                    if(Log.shouldWrite(Log.Tier.EXPRESSIVE)) { // this is not critical, probably ok to assume to be 1 if unset.
+                        Log.out(Log.Tier.EXPRESSIVE, this.getClass().getSimpleName() + " missing " +
+                                AspectRef.growthTone + ", Setting placeholder 1.");
+                    }
+                    donor.set(AspectRef.growthTone, 1.0);
+                }
+
             }
             vectors.removeIf(vector -> (this.getTimeForNextStep() < vector.getDouble(AspectRef.readyToDonate)) ); //JG: so vector is not removed when ready to donate before end of timestep
             // hence we assume there is a separate cooldown for each plasmid
@@ -57,7 +72,7 @@ public class PlasmidDynamics2 extends ProcessManager {
                     List<Agent> neighbors =
                             this._agents.treeSearch(donor, vector.getDouble(AspectRef.pilusLength));
                     neighbors.removeIf(agent ->
-                            !this.agentCompatibility(agent,vector.getString(AspectRef.incGroup)));
+                            !this.agentCompatibility(agent,vector.getString(AspectRef.vectorIncompatibility)));
                     // note we can replace this with only checking for potentialHost to have failed attempts too
                     // did it like this for now as it simpler and faster for initial implementation.
 
@@ -68,11 +83,14 @@ public class PlasmidDynamics2 extends ProcessManager {
                     if( neighbors.isEmpty() )
                         break;
 
-                    double testTally = vector.getDouble(AspectRef.scanSpeed) * this.getTimeStepSize();
+                    double effectiveScanSpeed = vector.getDouble(AspectRef.scanSpeed) * donor.getDouble(AspectRef.growthTone);
+                    double testTally = effectiveScanSpeed * this.getTimeStepSize();
+                    double maxTallyPerTimeStep = testTally; // NOTE: max number of tally that would fit in a full timestep! actual tally number can be lower if not ready from the start.
+                    /* TestTally is adjusted for the time window in which the vector is ready to donate
+                    (if not ready at start of timestep) */
                     if( (this.getTimeForNextStep() - this.getTimeStepSize()) <  vector.getDouble(AspectRef.readyToDonate))
-                        testTally = vector.getDouble(AspectRef.scanSpeed) * (this.getTimeForNextStep() - vector.getDouble(AspectRef.readyToDonate)); //EDIT JG: Here the testTally is adjusted for the timewindow in which vector is ready to donate (if not ready at start of timestep)
-                    double totalTally = testTally;
-                    
+                        testTally = effectiveScanSpeed * (this.getTimeForNextStep() - vector.getDouble(AspectRef.readyToDonate));
+
                     /* we loop instead of calculating complement rule probability
                     such that we can calculate cooldown time more accurately */
                     while ( testTally > 0.0) {
@@ -85,19 +103,25 @@ public class PlasmidDynamics2 extends ProcessManager {
                             Agent selected = Helper.selectByWeightedProbability(neighbors,
                                     Helper.uniformWeights( neighbors.size() ), ExtraMath.getUniRandDbl());
 
-                            double now = this.getTimeForNextStep() - (testTally/totalTally) * this.getTimeStepSize();
-                            Agent receiverVector = new Agent(vector); 
-                            // cooldown for transconjugant, FIXME we'll want to make this a separate receiver cooldown probably
-                            receiverVector.set(AspectRef.readyToDonate, now + vector.getDouble(AspectRef.transferCooldown));
+                            double now = this.getTimeForNextStep() - (testTally/maxTallyPerTimeStep) * this.getTimeStepSize();
+                            Agent receiverVector = new Agent(vector);
+                            // cooldown for transconjugant // currently defined at vector level
+                            double transconjugentCooldown = ( vector.isAspect( AspectRef.transconjugentCooldown ) ?
+                                    vector.getDouble(AspectRef.transconjugentCooldown) : vector.getDouble(AspectRef.transferCooldown));
+                            receiverVector.set(AspectRef.readyToDonate, now + transconjugentCooldown);
+                            receiverVector.set(AspectRef.vectorReceivedTime, now );
                             selected.addVector(receiverVector);
-                            Log.out(Log.Tier.NORMAL, "Vector (ID:" + vector.identity() + ") transferred from Donor (ID:" + donor.identity() + ") to Recipient (ID:" + selected.identity() +
-                                    ") at time " + now);
+                            if (Log.shouldWrite(Log.Tier.EXPRESSIVE)) {
+                                Log.out(Log.Tier.EXPRESSIVE, "Vector (ID:" + vector.identity() + ") transferred from Donor (ID:" + donor.identity() + ") to Recipient (ID:" + selected.identity() +
+                                        ") at time " + now);
+                            }
                             // cooldown for donor
                             vector.set(AspectRef.readyToDonate, now + vector.getDouble(AspectRef.transferCooldown));
-                            testTally -=  totalTally *  (vector.getDouble(AspectRef.transferCooldown) / this.getTimeStepSize()); // EDIT JG: after transfer, the tally is be updated by "Tally -= totalTally * transferCooldown/Timestepsize"
-                            // EDIT JG: update list of neighbours to prevent duplicate transfers within timestep
-                            neighbors.removeIf(agent ->
-                                !this.agentCompatibility(agent,vector.getString(AspectRef.incGroup)));
+
+                            // this currently assumes transfer cooldown is always lower than transconjugent cooldown
+                            if ( (vector.getDouble(AspectRef.transferCooldown) / this.getTimeStepSize()) < 1.0 )
+                                Log.out(Log.Tier.CRITICAL, this.getClass().getSimpleName() + " timestep exceeds " + AspectRef.transferCooldown );
+                            break; //donor will be on cooldown and won't transfer again during this cycle.
                         }
                         testTally -= 1.0; // JG: this should remain, even when successful transfer, as the duration of 1 transfer is assumed to correspond with 1 tally (discuss whether that's correct)
                     }
@@ -119,14 +143,14 @@ public class PlasmidDynamics2 extends ProcessManager {
     protected boolean agentCompatibility(Agent a, String incompatibilityGroup) {
         if (a.isAspect(AspectRef.potentialHost ))
             if( a.getBoolean(AspectRef.potentialHost)) {
-                if (a.isAspect(AspectRef.incompatibilityGroups)) {
-                    for (String incGroup : a.getStringA(AspectRef.incompatibilityGroups))
+                if (a.isAspect(AspectRef.hostIncompatibilities)) { //NOTE renamed to hostIncompatibilities
+                    for (String incGroup : a.getStringA(AspectRef.hostIncompatibilities))
                         if (incGroup.equals(incompatibilityGroup))
                             return false;
                 }
                 for (Agent vector : a.getVectors()) {
-                    if (vector.isAspect(AspectRef.incGroup))
-                        if (vector.getString(AspectRef.incGroup).equals(incompatibilityGroup))
+                    if (vector.isAspect(AspectRef.vectorIncompatibility)) //NOTE renamed from incGroup to vectorIncompatibility
+                        if (vector.getString(AspectRef.vectorIncompatibility).equals(incompatibilityGroup))
                             return false;
                 }
                 return true; //return true of inc group is not encountered.
