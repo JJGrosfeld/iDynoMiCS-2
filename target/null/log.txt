@@ -1,0 +1,23 @@
+[2026.07.03 10:52:44] iDynoMiCS 2.0.unset (unset build unset)
+Output level is NORMAL, starting at [2026.07.03 10:52:44] 
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+[2026.07.03 10:52:39] Reporting at default log level NORMAL as simulation level was not yet identified.
+[2026.07.03 10:52:39] Initiating from: C:\git\iDynoMics_2\iDynoMiCS-2\protocol\jjgrosfeld\20260609_Base Scenario 2D\20260609_Base Scenario 2D no HGT.xml
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+[2026.07.03 10:52:44] Time: 0.0 Simulation finished in 0.004 seconds
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+[2026.07.03 10:52:44] [XML OUTPUT] took 0.0 seconds (NaN%)
+[2026.07.03 10:52:50] simulation stopping by user request...
+[2026.07.03 10:53:00] Aquired input: null
+[2026.07.03 10:53:02] simulation stopping by user request...
+[2026.07.03 10:53:49] iDynoMiCS 2.0.unset (unset build unset)
+Output level is NORMAL, starting at [2026.07.03 10:53:49] 
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+[2026.07.03 10:53:47] Reporting at default log level NORMAL as simulation level was not yet identified.
+[2026.07.03 10:53:47] Initiating from: C:\git\iDynoMics_2\Protocol\20260702_Test 10 sims simultanuously\20260609_test6sim.xml
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+[2026.07.03 10:53:49] Time: 0.0 Simulation finished in 0.004 seconds
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+[2026.07.03 10:53:49] [XML OUTPUT] took 0.0 seconds (NaN%)

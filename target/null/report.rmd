@@ -1,0 +1,50 @@
+---
+title: "Base scenario_2D_no HGT simulation report"
+date: "[2026.07.03] "
+output:
+  html_document: default
+---
+#Model structure 
+
+##Species library 
+
+```{r, echo=FALSE}
+packageList <- c("DiagrammeR")
+packagesToInstall <- packageList[!(packageList %in% installed.packages()[,"Package"])]
+if(length(packagesToInstall))
+	 install.packages(packagesToInstall)
+if (!any(search() == "package:DiagrammeR"))
+	 library(DiagrammeR)
+grViz("speciesDiagram.dot")
+```
+
+##Chemical interactions 
+
+##microbial and chemical species 
+
+
+---
+title: "test_6sim simulation report"
+date: "[2026.07.03] "
+output:
+  html_document: default
+---
+#Model structure 
+
+##Species library 
+
+```{r, echo=FALSE}
+packageList <- c("DiagrammeR")
+packagesToInstall <- packageList[!(packageList %in% installed.packages()[,"Package"])]
+if(length(packagesToInstall))
+	 install.packages(packagesToInstall)
+if (!any(search() == "package:DiagrammeR"))
+	 library(DiagrammeR)
+grViz("speciesDiagram.dot")
+```
+
+##Chemical interactions 
+
+##microbial and chemical species 
+
+

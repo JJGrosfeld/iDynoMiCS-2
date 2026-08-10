@@ -8,7 +8,7 @@
 				<aspect name="reactions" class="InstantiableList"> 
 					<list nodeLabel="reaction" entryClass="RegularReaction">
 						<reaction name="growth">
-							<expression value="mass*mumax*(solute/(solute+Ks))*((oxygen/(oxygen+Kox))">
+							<expression value="mass*mumax*(solute/(solute+Ks))*(oxygen/(oxygen+Kox))">
 								<constant name="Ks" value="2.4[g/m+3]" /> 
 								<constant name="Kox" value="0.6[g/m+3]" />
 								<constant name="mumax" value="2.05[d-1]" />  

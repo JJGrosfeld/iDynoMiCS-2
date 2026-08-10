@@ -1,0 +1,79 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="https://maven.apache.org/surefire/maven-surefire-plugin/xsd/surefire-test-report-3.0.xsd" version="3.0" name="test.junit.oldTests.MultigridLayerForRectangleTests" time="0.003" tests="7" errors="0" skipped="0" failures="0">
+  <properties>
+    <property name="sun.desktop" value="windows"/>
+    <property name="awt.toolkit" value="sun.awt.windows.WToolkit"/>
+    <property name="java.specification.version" value="11"/>
+    <property name="sun.cpu.isalist" value="amd64"/>
+    <property name="sun.jnu.encoding" value="Cp1252"/>
+    <property name="java.class.path" value="C:\git\iDynoMics_2\iDynoMiCS-2\.mvn\wrapper\maven-wrapper.jar"/>
+    <property name="java.vm.vendor" value="Eclipse Adoptium"/>
+    <property name="sun.arch.data.model" value="64"/>
+    <property name="user.variant" value=""/>
+    <property name="java.vendor.url" value="https://adoptium.net/"/>
+    <property name="user.timezone" value="Europe/Amsterdam"/>
+    <property name="user.country.format" value="NL"/>
+    <property name="maven.conf" value="C:\Users\grosfeld\.m2\wrapper\dists\apache-maven-3.8.6-bin\1ks0nkde5v1pk9vtc31i9d0lcd\apache-maven-3.8.6/conf"/>
+    <property name="os.name" value="Windows 11"/>
+    <property name="java.vm.specification.version" value="11"/>
+    <property name="sun.java.launcher" value="SUN_STANDARD"/>
+    <property name="user.country" value="US"/>
+    <property name="sun.boot.library.path" value="C:\Users\grosfeld\AppData\Local\Programs\Eclipse Adoptium\jdk-11.0.30.7-hotspot\bin"/>
+    <property name="sun.java.command" value="org.apache.maven.wrapper.MavenWrapperMain package"/>
+    <property name="jdk.debug" value="release"/>
+    <property name="maven.home" value="C:\Users\grosfeld\.m2\wrapper\dists\apache-maven-3.8.6-bin\1ks0nkde5v1pk9vtc31i9d0lcd\apache-maven-3.8.6"/>
+    <property name="surefire.test.class.path" value="C:\git\iDynoMics_2\iDynoMiCS-2\target\test-classes;C:\git\iDynoMics_2\iDynoMiCS-2\target\classes;C:\Users\grosfeld\.m2\repository\junit\junit\4.13.2\junit-4.13.2.jar;C:\Users\grosfeld\.m2\repository\org\hamcrest\hamcrest-core\1.3\hamcrest-core-1.3.jar;C:\Users\grosfeld\.m2\repository\com\siemens\ct\exi\exificient\1.0.4\exificient-1.0.4.jar;C:\Users\grosfeld\.m2\repository\com\siemens\ct\exi\exificient-core\1.0.4\exificient-core-1.0.4.jar;C:\Users\grosfeld\.m2\repository\com\siemens\ct\exi\exificient-grammars\1.0.4\exificient-grammars-1.0.4.jar;C:\Users\grosfeld\.m2\repository\xerces\xercesImpl\2.12.0\xercesImpl-2.12.0.jar;C:\Users\grosfeld\.m2\repository\xml-apis\xml-apis\1.4.01\xml-apis-1.4.01.jar;C:\Users\grosfeld\.m2\repository\xmlpull\xmlpull\1.1.3.1\xmlpull-1.1.3.1.jar;C:\Users\grosfeld\.m2\repository\javax\xml\bind\jaxb-api\2.2.11\jaxb-api-2.2.11.jar;C:\Users\grosfeld\.m2\repository\com\sun\xml\bind\jaxb-core\2.2.11\jaxb-core-2.2.11.jar;C:\Users\grosfeld\.m2\repository\com\sun\xml\bind\jaxb-impl\2.2.11\jaxb-impl-2.2.11.jar;C:\Users\grosfeld\.m2\repository\javax\activation\activation\1.1.1\activation-1.1.1.jar;C:\Users\grosfeld\.m2\repository\org\optimization\DasOptimization\1.0\DasOptimization-1.0.jar;C:\Users\grosfeld\.m2\repository\org\jogamp\jogl\jogl-all\2.3.2\jogl-all-2.3.2.jar;C:\Users\grosfeld\.m2\repository\org\jogamp\gluegen\gluegen-rt\2.3.2\gluegen-rt-2.3.2.jar;C:\Users\grosfeld\.m2\repository\org\jogamp\jogl\jogl-all\2.3.2\jogl-all-2.3.2-natives-windows-amd64.jar;C:\Users\grosfeld\.m2\repository\org\jogamp\gluegen\gluegen-rt\2.3.2\gluegen-rt-2.3.2-natives-windows-amd64.jar;C:\Users\grosfeld\.m2\repository\org\jogamp\jogl\jogl-all\2.3.2\jogl-all-2.3.2-natives-linux-amd64.jar;C:\Users\grosfeld\.m2\repository\org\jogamp\gluegen\gluegen-rt\2.3.2\gluegen-rt-2.3.2-natives-linux-amd64.jar;C:\Users\grosfeld\.m2\repository\org\jogamp\jogl\jogl-all\2.3.2\jogl-all-2.3.2-natives-linux-aarch64.jar;C:\Users\grosfeld\.m2\repository\org\jogamp\gluegen\gluegen-rt\2.3.2\gluegen-rt-2.3.2-natives-linux-aarch64.jar;C:\Users\grosfeld\.m2\repository\org\jogamp\jogl\jogl-all\2.3.2\jogl-all-2.3.2-natives-linux-armv6hf.jar;C:\Users\grosfeld\.m2\repository\org\jogamp\jogl\jogl-all\2.3.2\jogl-all-2.3.2-natives-macosx-universal.jar;C:\Users\grosfeld\.m2\repository\org\jogamp\gluegen\gluegen-rt\2.3.2\gluegen-rt-2.3.2-natives-macosx-universal.jar;C:\Users\grosfeld\.m2\repository\javax\vecmath\vecmath\1.5.2\vecmath-1.5.2.jar;"/>
+    <property name="sun.cpu.endian" value="little"/>
+    <property name="user.home" value="C:\Users\grosfeld"/>
+    <property name="user.language" value="en"/>
+    <property name="sun.stderr.encoding" value="cp437"/>
+    <property name="java.specification.vendor" value="Oracle Corporation"/>
+    <property name="java.version.date" value="2026-01-20"/>
+    <property name="java.home" value="C:\Users\grosfeld\AppData\Local\Programs\Eclipse Adoptium\jdk-11.0.30.7-hotspot"/>
+    <property name="file.separator" value="\"/>
+    <property name="basedir" value="C:\git\iDynoMics_2\iDynoMiCS-2"/>
+    <property name="java.vm.compressedOopsMode" value="Zero based"/>
+    <property name="line.separator" value="&#10;"/>
+    <property name="sun.stdout.encoding" value="cp437"/>
+    <property name="java.specification.name" value="Java Platform API Specification"/>
+    <property name="java.vm.specification.vendor" value="Oracle Corporation"/>
+    <property name="java.awt.graphicsenv" value="sun.awt.Win32GraphicsEnvironment"/>
+    <property name="user.script" value=""/>
+    <property name="sun.management.compiler" value="HotSpot 64-Bit Tiered Compilers"/>
+    <property name="java.runtime.version" value="11.0.30+7"/>
+    <property name="user.name" value="grosfeld"/>
+    <property name="path.separator" value=";"/>
+    <property name="os.version" value="10.0"/>
+    <property name="java.runtime.name" value="OpenJDK Runtime Environment"/>
+    <property name="file.encoding" value="Cp1252"/>
+    <property name="guice.disable.misplaced.annotation.check" value="true"/>
+    <property name="java.vm.name" value="OpenJDK 64-Bit Server VM"/>
+    <property name="java.vendor.version" value="Temurin-11.0.30+7"/>
+    <property name="localRepository" value="C:\Users\grosfeld\.m2\repository"/>
+    <property name="java.vendor.url.bug" value="https://github.com/adoptium/adoptium-support/issues"/>
+    <property name="java.io.tmpdir" value="C:\Users\grosfeld\AppData\Local\Temp\"/>
+    <property name="java.version" value="11.0.30"/>
+    <property name="user.dir" value="C:\git\iDynoMics_2\iDynoMiCS-2"/>
+    <property name="os.arch" value="amd64"/>
+    <property name="maven.multiModuleProjectDirectory" value="C:\git\iDynoMics_2\iDynoMiCS-2"/>
+    <property name="java.vm.specification.name" value="Java Virtual Machine Specification"/>
+    <property name="java.awt.printerjob" value="sun.awt.windows.WPrinterJob"/>
+    <property name="user.language.format" value="nl"/>
+    <property name="sun.os.patch.level" value=""/>
+    <property name="java.library.path" value="C:\Users\grosfeld\AppData\Local\Programs\Eclipse Adoptium\jdk-11.0.30.7-hotspot\bin;C:\WINDOWS\Sun\Java\bin;C:\WINDOWS\system32;C:\WINDOWS;c:\Users\grosfeld\AppData\Roaming\Code\User\globalStorage\github.copilot-chat\debugCommand;c:\Users\grosfeld\AppData\Roaming\Code\User\globalStorage\github.copilot-chat\copilotCli;C:\WINDOWS\system32;C:\WINDOWS;C:\WINDOWS\System32\Wbem;C:\WINDOWS\System32\WindowsPowerShell\v1.0\;C:\WINDOWS\System32\OpenSSH\;C:\Program Files\Git\cmd;C:\Users\grosfeld\AppData\Local\Programs\Eclipse Adoptium\jdk-11.0.30.7-hotspot\bin;C:\Users\grosfeld\AppData\Local\Programs\Eclipse Adoptium\jdk-25.0.2.10-hotspot\bin;C:\Users\grosfeld\AppData\Local\Microsoft\WindowsApps;C:\Users\grosfeld\AppData\Local\Python\bin;C:\Users\grosfeld\AppData\Local\Programs\Microsoft VS Code\bin;C:\Maven\apache-maven-3.9.14\bin;C:\Users\grosfeld\AppData\Local\Programs\Eclipse Adoptium\jdk-11.0.30.7-hotspot\bin;c:\Users\grosfeld\.vscode\extensions\vscjava.vscode-java-debug-0.59.0\bundled\scripts\noConfigScripts;c:\Users\grosfeld\.vscode\extensions\ms-python.debugpy-2026.6.0-win32-x64\bundled\scripts\noConfigScripts;."/>
+    <property name="java.vm.info" value="mixed mode"/>
+    <property name="java.vendor" value="Eclipse Adoptium"/>
+    <property name="java.vm.version" value="11.0.30+7"/>
+    <property name="java.specification.maintenance.version" value="3"/>
+    <property name="classworlds.conf" value="C:\Users\grosfeld\.m2\wrapper\dists\apache-maven-3.8.6-bin\1ks0nkde5v1pk9vtc31i9d0lcd\apache-maven-3.8.6\bin\m2.conf"/>
+    <property name="sun.io.unicode.encoding" value="UnicodeLittle"/>
+    <property name="java.class.version" value="55.0"/>
+  </properties>
+  <testcase name="coarsestLayerHasQuarterAsManyVoxelsInEachDimension" classname="test.junit.oldTests.MultigridLayerForRectangleTests" time="0.0"/>
+  <testcase name="coarsestLayerCannotBeMadeCoarser" classname="test.junit.oldTests.MultigridLayerForRectangleTests" time="0.0"/>
+  <testcase name="coarserLayerHasHalfAsManyVoxelsIneachDimension" classname="test.junit.oldTests.MultigridLayerForRectangleTests" time="0.0"/>
+  <testcase name="coarsestGridHasVariableValuesInterpolatedFromFiner" classname="test.junit.oldTests.MultigridLayerForRectangleTests" time="0.0"/>
+  <testcase name="coarserGridHasConcnValuesOfFiner" classname="test.junit.oldTests.MultigridLayerForRectangleTests" time="0.001"/>
+  <testcase name="coarserGridHasVariableValuesInterpolatedFromFiner" classname="test.junit.oldTests.MultigridLayerForRectangleTests" time="0.0"/>
+  <testcase name="coarsestGridHasConcnValuesOfFiner" classname="test.junit.oldTests.MultigridLayerForRectangleTests" time="0.0"/>
+</testsuite>
